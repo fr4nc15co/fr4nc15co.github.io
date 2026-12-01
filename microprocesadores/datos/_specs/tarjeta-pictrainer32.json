@@ -2,7 +2,7 @@
   "slug": "tarjeta-pictrainer32",
   "titulo": "La tarjeta del laboratorio: PicTrainer32",
   "temaNum": 14,
-  "lead": "Repaso de la tarjeta de laboratorio <strong>PicTrainer32 V1.1</strong>: el microcontrolador, sus periféricos ya soldados (LED, pulsador, potenciómetro, reset), el mapa de pines del PIC32MX230F064D y el simulador para practicar sin la placa.",
+  "lead": "Repaso de la tarjeta de laboratorio <strong>PicTrainer32 V1.1</strong>: el microcontrolador, sus periféricos ya soldados (LED, pulsador, potenciómetro, reset), el mapa de pines del PIC32MX230F064D, cómo programarlo y depurarlo con MPLAB X, y el simulador para practicar sin la placa.",
   "secciones": [
     {
       "titulo": "14.1 La tarjeta PicTrainer32",
@@ -56,7 +56,28 @@
       ]
     },
     {
-      "titulo": "14.4 Practicar sin la placa: el simulador",
+      "titulo": "14.4 MPLAB X: programar, depurar y simular",
+      "bloques": [
+        {
+          "tipo": "prosa",
+          "html": "<p>Para compilar, programar, depurar o simular el código del laboratorio se usa <strong>MPLAB X IDE</strong> con el compilador <strong>XC32</strong> (el ciclo completo —editar, compilar, simular, grabar, depurar— ya se vio en el Tema 5, <a href=\"#/tema/arquitectura-mips\">Arquitectura hardware y software</a>). Para crear el proyecto:</p><ol><li><em>File → New Project</em> → <em>Microchip Embedded</em>, <strong>Standalone Project</strong>.</li><li>Familia <strong>32-bit MCUs (PIC32)</strong>, dispositivo <strong>PIC32MX230F064D</strong>.</li><li>Herramienta: <strong>Licensed Debugger</strong> (el programador/depurador conectado al conector P4).</li><li>Compilador: <strong>XC32</strong>.</li><li>Ubicación: una carpeta sin espacios ni tildes en la ruta.</li></ol>"
+        },
+        {
+          "tipo": "nota",
+          "html": "El proyecto vive en una carpeta <code>NombreProyecto.X</code>. Para reutilizarlo, cópialo desde el explorador de archivos, pero renombra el proyecto (y esa carpeta) <strong>solo desde MPLAB X</strong> (<em>Rename</em>, marcando la casilla de renombrar también la carpeta)."
+        },
+        {
+          "tipo": "prosa",
+          "html": "<h3>Programar, depurar y simular</h3><table class=\"tabla-datos\"><thead><tr><th>Modo</th><th>Cómo se lanza</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Programar</strong> (<em>Release</em>)</td><td><em>Make and Program Device</em></td><td>Graba la FLASH; el programa arranca solo y el programador se puede desconectar. Permanece hasta cargar otro.</td></tr><tr><td><strong>Depurar</strong> (<em>Debug</em>)</td><td><em>Debug → Debug Project</em></td><td>Pausa, <em>breakpoints</em>, paso a paso y variables (<em>Watches</em>) sobre el hardware real, con el ICD del núcleo M4K. El programador <strong>no</strong> se puede desconectar durante la sesión.</td></tr><tr><td><strong>Simular</strong></td><td><em>Project Properties → Hardware Tool → Simulator</em>, y <em>Debug Project</em></td><td>Sin tarjeta ni programador: MPLAB X ejecuta el programa imitando la CPU, con estímulos en los pines. Para volver a la tarjeta real: <em>Hardware Tool → Licensed Debugger</em>.</td></tr></tbody></table>"
+        },
+        {
+          "tipo": "nota",
+          "html": "Nunca pongas un <em>breakpoint</em> en mitad de una conversión A/D (sí justo después de ella), y recuerda que con el programa parado el exterior sigue su marcha: pulsaciones, bytes de la UART o pulsos de un sensor no esperan a que reanudes la ejecución."
+        }
+      ]
+    },
+    {
+      "titulo": "14.5 Practicar sin la placa: el simulador",
       "bloques": [
         {
           "tipo": "prosa",
@@ -76,6 +97,7 @@
     "La tarjeta de prácticas es la <strong>PicTrainer32 V1.1</strong> (pinout de Arduino Uno, P4-P8): lleva el PIC32MX230F064D, 4 LED D6-D9 (RC0-RC3, activos a nivel bajo), el pulsador SW2 (RB5), el potenciómetro RV1 (RB3/AN5 por JP2) y el reset SW1 (MCLR); su USB solo alimenta, no lleva chip USB-serie.",
     "De los 44 pines del encapsulado, <strong>15 están libres</strong> para tu circuito (RA0, RA1, RB2, RB7-RB9, RB13-RB15, RC4-RC9) y otros 5 se liberan quitando un puente o el JTAG (RB3, RA7-RA10).",
     "Los pines analógicos (<code>ANx</code>) arrancan como analógicos tras el reset: hay que limpiar su bit de <code>ANSELx</code> antes de usarlos como E/S digital.",
-    "El <strong>simulador del puesto de laboratorio</strong> permite ensayar el montaje antes de bajar a clase, aunque no sustituye a la comprobación en la placa real."
+    "El <strong>simulador del puesto de laboratorio</strong> permite ensayar el montaje antes de bajar a clase, aunque no sustituye a la comprobación en la placa real.",
+    "Con MPLAB X y el compilador XC32 hay tres modos para ejecutar el código: <strong>programar</strong> (graba la FLASH y queda autónomo), <strong>depurar</strong> (breakpoints y variables sobre el hardware real, sin poder desconectar el programador) y <strong>simular</strong> (sin tarjeta, ejecutando el programa en el propio PC)."
   ]
 }

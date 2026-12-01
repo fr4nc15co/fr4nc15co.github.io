@@ -204,6 +204,16 @@ math.formula { font-size: 1.3rem; margin: 1rem 0; color: var(--txt); display: bl
 
 /* ---------- Responsive ---------- */
 /* ---------- Tablas de datos en el contenido ---------- */
+.mpi-tabla-envoltorio { margin: 1rem 0; }
+.mpi-tabla-envoltorio .tabla-datos { margin: 0; }
+.mpi-tabla-barra { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
+.mpi-btn-copiar-tabla {
+  font-family: var(--sans); font-size: .72rem; font-weight: 600;
+  background: var(--bg-3); border: 1px solid var(--borde); color: var(--txt-2);
+  padding: .25rem .6rem; border-radius: 5px; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.mpi-btn-copiar-tabla:hover { border-color: var(--acento-2); color: var(--txt); }
+.mpi-btn-copiar-tabla.mpi-btn-copiar-ok { color: var(--acento); border-color: var(--acento); }
 .mpi-tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tabla-datos { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
 .tabla-datos th, .tabla-datos td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--borde-2); vertical-align: top; }

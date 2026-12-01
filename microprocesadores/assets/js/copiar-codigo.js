@@ -37,6 +37,10 @@ window.MPI = window.MPI || {};
     return copiarConExecCommand(texto);
   }
 
+  // Expuesto para que otros componentes (p. ej. tablas-responsive.js) copien su
+  // propio texto (CSV, TSV...) sin duplicar la lógica de clipboard/fallback.
+  MPI.copiarTexto = copiarTexto;
+
   MPI.anadirBotonesCopiar = function (raiz) {
     var bloques = (raiz || document).querySelectorAll('pre > code.lang-c');
     for (var i = 0; i < bloques.length; i++) {
