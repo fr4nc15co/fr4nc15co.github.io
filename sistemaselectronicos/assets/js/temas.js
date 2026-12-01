@@ -21,5 +21,5 @@ MPI.temas = [
   { num: 12, slug: 'maquinas-estados',             titulo: 'Máquinas de estados finitos',                disponible: true },
   { num: 13, slug: 'comunicacion-asincrona',       titulo: 'Comunicación asíncrona (UART)',              disponible: true },
   { num: 14, slug: 'i2c-spi',                      titulo: 'I²C y SPI',                                  disponible: true },
-  { num: 15, slug: 'laboratorio',                  titulo: 'Laboratorio: pines de la iMAT HAT y avisos', disponible: true }
+  { num: 15, slug: 'laboratorio',                  titulo: 'Laboratorio: la tarjeta iMAT HAT'            , disponible: true }
 ];

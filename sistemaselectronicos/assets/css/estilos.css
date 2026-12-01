@@ -1188,3 +1188,48 @@ math.formula { font-size: 1.3rem; margin: 1rem 0; color: var(--txt); display: bl
 .mpi-tarjeta-sim-tit { display: block; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: .2rem; }
 .mpi-tarjeta-sim-sub { display: block; font-size: .92rem; color: var(--txt-2); }
 .mpi-tarjeta-sim-cta { display: block; margin-top: .55rem; font-size: .88rem; font-weight: 600; color: var(--acento); }
+
+/* ---------- pines-hat: tabla de los 40 pines del cabezal (filtrable y copiable) ---------- */
+.mpi-pines-hat { background: var(--bg-2); border: 1px solid var(--borde); border-radius: 8px; padding: .9rem 1rem 1rem; margin: 1.2rem 0; }
+.ph-barra { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.ph-chips, .ph-copias { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ph-et { font-size: .76rem; color: var(--txt-tenue); text-transform: uppercase; letter-spacing: .04em; margin-right: .1rem; }
+.ph-chip, .ph-copia {
+  font-family: var(--mono); font-size: .76rem; cursor: pointer;
+  background: var(--bg); color: var(--txt-2);
+  border: 1px solid var(--borde); border-radius: 999px; padding: .2rem .65rem;
+}
+.ph-chip:hover, .ph-copia:hover { border-color: var(--acento-2); color: var(--txt); }
+.ph-chip.ph-sel { background: rgba(78, 201, 176, .14); border-color: var(--acento); color: var(--acento); }
+.ph-copia { border-radius: 5px; }
+.ph-copia.ph-ok { border-color: var(--acento); color: var(--acento); background: rgba(78, 201, 176, .14); }
+.ph-scroll { overflow-x: auto; }
+.ph-tabla { margin: .2rem 0 0; font-size: .85rem; }
+.ph-tabla td, .ph-tabla th { vertical-align: top; }
+.ph-tabla code { font-size: .82rem; white-space: nowrap; }
+.ph-num { font-family: var(--mono); color: var(--txt-tenue); text-align: right; }
+.ph-con { font-family: var(--mono); font-size: .8rem; color: var(--txt-2); white-space: nowrap; }
+.ph-pill {
+  display: inline-block; white-space: nowrap;
+  font-size: .72rem; font-family: var(--mono);
+  padding: .1rem .5rem; border-radius: 999px;
+  border: 1px solid currentColor; color: var(--txt-tenue);
+}
+.ph-pill.ph-libre { color: var(--acento); }
+.ph-pill.ph-led   { color: var(--amarillo); }
+.ph-pill.ph-sw    { color: var(--azul-cl); }
+.ph-pill.ph-ad    { color: var(--morado); }
+.ph-pill.ph-motor { color: var(--naranja); }
+.ph-pill.ph-alim  { color: var(--txt-tenue); }
+.ph-pill.ph-resv  { color: var(--txt-tenue); }
+.ph-chip.ph-libre { color: var(--acento); }
+.ph-chip.ph-led   { color: var(--amarillo); }
+.ph-chip.ph-sw    { color: var(--azul-cl); }
+.ph-chip.ph-ad    { color: var(--morado); }
+.ph-chip.ph-motor { color: var(--naranja); }
+.ph-pie { font-size: .82rem; color: var(--txt-tenue); margin: .7rem 0 0; }
+
+/* Figura de la tarjeta iMAT HAT con su serigrafía */
+.mpi-fig-hat { margin: 1.1rem 0; text-align: center; }
+.mpi-fig-hat img { width: 100%; max-width: 520px; height: auto; border-radius: 8px; box-shadow: 0 2px 14px rgba(0, 0, 0, .45); background: #1a3a2a; }
+.mpi-fig-hat figcaption { font-size: .82rem; color: var(--txt-tenue); margin-top: .5rem; }

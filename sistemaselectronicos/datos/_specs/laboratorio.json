@@ -1,24 +1,37 @@
 {
   "slug": "laboratorio",
-  "titulo": "Laboratorio: pines de la iMAT HAT y avisos",
+  "titulo": "Laboratorio: la tarjeta iMAT HAT",
   "temaNum": 15,
-  "lead": "Hoja de referencia rápida para el laboratorio: un <strong>mapa de los pines de la iMAT HAT</strong> (qué hay conectado a cada GPIO), cómo se <strong>activan los periféricos</strong> y los <strong>avisos más importantes</strong> recopilados de las prácticas. No sustituye al enunciado de cada práctica: aquí no se resuelven sus cuestiones, solo se reúne lo que conviene tener a mano para no estropear la tarjeta ni perder tiempo.",
+  "lead": "Hoja de referencia rápida para el laboratorio: qué es la <strong>iMAT HAT</strong> y qué lleva soldado, un <strong>mapa completo de sus pines</strong> (que puedes copiar y adaptar a tu proyecto), cómo se <strong>activan los periféricos</strong> y los <strong>avisos más importantes</strong> recopilados de las prácticas. No sustituye al enunciado de cada práctica: aquí no se resuelven sus cuestiones, solo se reúne lo que conviene tener a mano para no estropear la tarjeta ni perder tiempo.",
   "secciones": [
     {
-      "titulo": "15.1 Mapa de pines de la iMAT HAT",
+      "titulo": "15.1 La tarjeta iMAT HAT",
       "bloques": [
         {
           "tipo": "prosa",
-          "html": "<p>La <strong>iMAT HAT</strong> es la tarjeta de expansión que se monta sobre el cabezal de 40 pines de la Raspberry Pi 4. Los pines se nombran por su número <strong>GPIO (BCM)</strong>, que es el que se usa en <code>gpiozero</code> y <code>RPi.GPIO</code>. Esto es lo que hay cableado a cada uno:</p><table class=\"tabla-datos\"><thead><tr><th>Función en la HAT</th><th>Pines (GPIO/BCM)</th><th>Detalle</th></tr></thead><tbody><tr><td>8 LED</td><td>GPIO20 … GPIO27</td><td>montaje <em>pull-down</em> → activos a nivel <strong>ALTO</strong> (lucen con 1); cada uno con su resistencia de 270 Ω</td></tr><tr><td>4 pulsadores (SW1–SW4)</td><td>GPIO7, GPIO16, GPIO17, GPIO19</td><td><em>pull-up</em> interno → activos a nivel <strong>BAJO</strong> (reposo 1, pulsado 0). Ojo: <strong>GPIO7</strong> choca con el SPI0 del MCP3008 (ver nota)</td></tr><tr><td>Entradas analógicas (MCP3008)</td><td>ANALOG IN · CH0–CH6</td><td>conversor A/D de 10 bits (0–1023 ↔ 0–3,3 V), por <strong>SPI0</strong></td></tr><tr><td>Potenciómetro de placa (RV1)</td><td>MCP3008 · CH7</td><td>ya cableado de fábrica; <strong>deja CH7 para él</strong> y usa CH0–CH6 para tus sensores</td></tr><tr><td>I²C-1</td><td>GPIO2 (SDA), GPIO3 (SCL)</td><td>para sensores tipo ADXL345; <code>i2cdetect 1</code></td></tr><tr><td>SPI1 (para tus periféricos)</td><td>GPIO21 (SCK), GPIO20 (MOSI), GPIO19 (MISO); CE1 = GPIO17, CE2 = GPIO16</td><td>p. ej. el display de 7 segmentos; comparte pines con LED/pulsadores</td></tr><tr><td>UART</td><td>/dev/serial0 → GPIO14 (Tx), GPIO15 (Rx)</td><td>también Bluetooth en /dev/rfcomm0</td></tr><tr><td>PWM por hardware</td><td>canal 0 → GPIO18; canal 1 → GPIO13</td><td>(alternativos GPIO12 y GPIO19)</td></tr><tr><td>Driver de motor</td><td>L293D en el zócalo U2</td><td>puente en H</td></tr><tr><td>Alimentación</td><td>3,3 V · 5 V · GND</td><td>entrada de 5 V (≥ 3 A) por USB-C; puntos de prueba (TP) para medir</td></tr></tbody></table>"
+          "html": "<p>La <strong>iMAT HAT</strong> (Comillas ICAI, rev. 1.1) es la tarjeta de expansión que se monta sobre el <strong>cabezal de 40 pines</strong> de la Raspberry Pi 4. No lleva micro: es solo el <em>cableado</em> que conecta los GPIO de la Pi a los periféricos de prácticas, más un conversor A/D y un driver de motores. La serigrafía la divide en bloques, cada uno con su conector:</p><table class=\"tabla-datos\"><thead><tr><th>Bloque (serigrafía)</th><th>Qué lleva soldado</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>DIGITAL (LED)</strong> · J11</td><td>LED verdes <strong>D1–D8</strong> con sus resistencias <strong>R1–R8 de 270 Ω</strong>; los cátodos van a masa por los puentes de soldadura <strong>JP1</strong> (D1–D4) y <strong>JP2</strong> (D5–D8).</td><td>8 salidas digitales en <strong>GPIO20–GPIO27</strong>, activas a nivel <strong>alto</strong>. El conector J11 da acceso a esos mismos pines.</td></tr><tr><td><strong>DIGITAL (SW)</strong> · J3</td><td>Pulsadores <strong>SW1–SW4</strong> contra masa, cada uno con <strong>100 nF</strong> (C1–C4) de antirrebote. <strong>Sin resistencia de pull-up soldada.</strong></td><td>4 entradas digitales en <strong>GPIO7, 16, 17 y 19</strong>, activas a nivel <strong>bajo</strong>; hay que activar la pull-up <em>interna</em> de la Pi.</td></tr><tr><td><strong>ANALOG IN (MCP3008)</strong> · J1</td><td>Conversor A/D <strong>U1 = MCP3008</strong> (10 bits, 8 canales, referencia 3,3 V) y el potenciómetro <strong>RV1</strong> de 10 kΩ, unido al canal CH7 por el puente <strong>JP3</strong>.</td><td>8 entradas analógicas (0–3,3 V ↔ 0–1023) leídas por <strong>SPI0</strong>: <strong>CH0–CH6</strong> para tus sensores y <strong>CH7 para RV1</strong>.</td></tr><tr><td><strong>DIGITAL (I2C)</strong> · J2</td><td>Nada: solo el conector.</td><td>Bus <strong>I²C-1</strong> (3,3 V, SCL1 = GPIO3, SDA1 = GPIO2, GND) para sensores externos, p. ej. el acelerómetro ADXL345.</td></tr><tr><td><strong>DIG (SERVO)</strong> · J7–J10</td><td>Nada: cuatro conectores de 3 pines.</td><td>Señal (pin interior) · <strong>5 V</strong> (central) · GND (exterior). J7 = GPIO14 y J8 = GPIO15 están libres; J9 = GPIO22 y J10 = GPIO23 <strong>comparten pin con los LED D3 y D4</strong>.</td></tr><tr><td><strong>MOTOR 1 · MOTOR 2 · POWER (EXT)</strong> · J5, J6, J4</td><td>Doble puente en H <strong>U2 = L293D</strong> en zócalo DIP-16, con C7 y C8.</td><td>Dos motores de continua: MOTOR 1 con GPIO4/GPIO5 y habilitación GPIO18; MOTOR 2 con GPIO6/GPIO12 y habilitación GPIO13. Su tensión (V<sub>mot</sub>) entra por el bornero J4, aparte de la Raspberry.</td></tr><tr><td><strong>POWER</strong> · J12</td><td>Nada: solo el conector.</td><td>5 V, GND, 3,3 V y GND de la Raspberry para alimentar lo que montes en la protoboard.</td></tr><tr><td><strong>TP1</strong></td><td>Punto de prueba negro.</td><td>Masa de referencia para la punta negra del polímetro o la pinza del osciloscopio.</td></tr><tr><td><strong>P1</strong> (2×20)</td><td>Cabezal hembra de 40 pines.</td><td>Todo el conexionado con la Raspberry Pi. Los pines <strong>ID_SD/ID_SC</strong> quedan reservados para la EEPROM de identificación de la HAT.</td></tr></tbody></table><figure class=\"mpi-fig-hat\"><img src=\"assets/img/hat-imat.svg\" alt=\"Dibujo de la tarjeta iMAT HAT vista desde arriba, con su serigrafía y sus conectores\" loading=\"lazy\" decoding=\"async\"><figcaption>La iMAT HAT vista desde arriba, en la orientación en que se monta (cabezal P1 arriba). Dibujo generado desde las fuentes del simulador del puesto.</figcaption></figure>"
+        },
+        {
+          "tipo": "prosa",
+          "html": "<p>Esta es la tabla que conviene tener delante al programar: <strong>pin a pin</strong>, qué le tiene cableado la HAT. Los pines se nombran por su número <strong>GPIO (BCM)</strong>, que es el que usan <code>gpiozero</code> y <code>RPi.GPIO</code> (no el número físico del cabezal). Filtra por función y, con los botones de copiar, llévate la tabla a tus apuntes o las constantes de Python a tu proyecto:</p><div class=\"mpi-mount\" data-componente=\"pines-hat\"></div>"
         },
         {
           "tipo": "nota",
-          "html": "<strong>Pines con doble función (¡conflictos!).</strong> Varios GPIO están cableados a más de una cosa en la HAT. El <strong>MCP3008 (A/D) va por el bus SPI0</strong>, cuya línea CE1 es <strong>GPIO7</strong> — el mismo pin del <strong>pulsador SW1</strong>: al habilitar el SPI para usar el conversor, ese pulsador deja de estar disponible (y, al revés, para usar GPIO7 como pulsador habría que deshabilitar el SPI). El bus <strong>SPI1</strong>, pensado para tus propios periféricos (GPIO21 = SCK, GPIO20 = MOSI, GPIO19 = MISO, CE1 = GPIO17, CE2 = GPIO16), también comparte pines con LED y pulsadores (p. ej. GPIO20 es además un LED; GPIO16/17/19 son pulsadores). <strong>No uses dos funciones del mismo pin a la vez.</strong>"
+          "html": "<strong>Pines con doble función (¡conflictos!).</strong> Varios GPIO están cableados a más de una cosa, y hay funciones de la Raspberry que se apropian de ellos al habilitarlas:<ul><li><strong>GPIO7 = SW1 = CE1 del SPI0.</strong> Al habilitar el SPI (para leer el MCP3008) la Raspberry se queda con GPIO7–GPIO11, así que <strong>el pulsador SW1 deja de funcionar</strong>. Si necesitas los cuatro pulsadores, no puedes usar el A/D.</li><li><strong>GPIO22 y GPIO23</strong> son a la vez los LED <strong>D3 y D4</strong> y la señal de los conectores de servo <strong>J9 y J10</strong>: lo que mandes al servo enciende también el LED.</li><li><strong>GPIO16–GPIO21</strong> (SW2, SW3, SW4 y los LED D1/D2) son el bus <strong>SPI1</strong> si se activa <code>dtoverlay=spi1-3cs</code>: GPIO21 = SCK, GPIO20 = MOSI, GPIO19 = MISO, GPIO17 = CE1, GPIO16 = CE2.</li><li><strong>GPIO14 y GPIO15</strong> (servos J7 y J8) son el Tx y el Rx de la <strong>UART</strong>.</li><li>Cortando los puentes de soldadura <strong>JP1</strong> (D1–D4) y <strong>JP2</strong> (D5–D8) se desconectan los LED y GPIO20–GPIO27 quedan libres del todo.</li></ul><strong>No uses dos funciones del mismo pin a la vez.</strong>"
         }
       ]
     },
     {
-      "titulo": "15.2 Activar los periféricos",
+      "titulo": "15.2 Resumen por función",
+      "bloques": [
+        {
+          "tipo": "prosa",
+          "html": "<p>Lo mismo que la tabla anterior, pero agrupado por función: es la vista que sirve para decidir <em>dónde conecto esto</em>. Entre paréntesis, el conector por el que salen los pines.</p><table class=\"tabla-datos\"><thead><tr><th>Función</th><th>Pines (GPIO/BCM)</th><th>Detalle</th></tr></thead><tbody><tr><td>8 LED (D1–D8)</td><td>GPIO20 … GPIO27 <em>(J11)</em></td><td>D1 = GPIO20 … D8 = GPIO27; cada uno con su resistencia de 270 Ω. Cátodos a masa por JP1/JP2 → activos a nivel <strong>ALTO</strong> (lucen con 1).</td></tr><tr><td>4 pulsadores (SW1–SW4)</td><td>GPIO7, GPIO16, GPIO17, GPIO19 <em>(J3)</em></td><td>Van contra masa, con 100 nF de antirrebote y <strong>sin pull-up en la placa</strong>: activa la interna (<code>Button(pin)</code> o <code>pull_up_down=GPIO.PUD_UP</code>) → reposo 1, pulsado 0. Ojo con <strong>GPIO7</strong> y el SPI.</td></tr><tr><td>Entradas analógicas (MCP3008)</td><td>CH0–CH6 <em>(J1)</em></td><td>Conversor A/D de 10 bits (0–1023 ↔ 0–3,3 V). Se lee por <strong>SPI0</strong>: SCLK = GPIO11, MISO = GPIO9, MOSI = GPIO10 y <strong>CS = GPIO8 (CE0)</strong>. Habilitar el SPI ocupa además GPIO7.</td></tr><tr><td>Potenciómetro de placa (RV1)</td><td>MCP3008 · CH7</td><td>10 kΩ entre 0 y 3,3 V, cursor al CH7 por el puente JP3. <strong>Deja el CH7 para él</strong> y usa CH0–CH6 para tus sensores.</td></tr><tr><td>I²C-1</td><td>GPIO2 (SDA), GPIO3 (SCL) <em>(J2)</em></td><td>Libres: la HAT no les tiene nada conectado. La Raspberry lleva pull-up fija de 1,8 kΩ. Comprueba el bus con <code>i2cdetect 1</code>.</td></tr><tr><td>Conectores de servo</td><td>GPIO14 (J7), GPIO15 (J8), GPIO22 (J9), GPIO23 (J10)</td><td>Pin interior = señal, central = 5 V, exterior = GND. <strong>J7 y J8 están libres</strong>; J9 y J10 comparten pin con los LED D3 y D4.</td></tr><tr><td>Driver de motor (L293D)</td><td>MOTOR 1: GPIO4, GPIO5, EN = GPIO18 <em>(J5)</em><br>MOTOR 2: GPIO6, GPIO12, EN = GPIO13 <em>(J6)</em></td><td>Doble puente en H en el zócalo U2. La alimentación del motor (V<sub>mot</sub>) entra por el bornero <strong>J4</strong>, no de la Raspberry.</td></tr><tr><td>PWM por hardware</td><td>canal 0 → GPIO18; canal 1 → GPIO13</td><td>Justo las dos habilitaciones del L293D, con <code>dtoverlay=pwm-2chan,pin=18,func=2,pin2=13,func2=4</code>. Sin el <code>pin2=13</code>, el canal 1 sale por GPIO19 (el pulsador SW4) y el MOTOR 2 se queda sin PWM.</td></tr><tr><td>UART</td><td>/dev/serial0 → GPIO14 (Tx), GPIO15 (Rx)</td><td>Los mismos pines de J7 y J8. También hay Bluetooth en /dev/rfcomm0.</td></tr><tr><td>SPI1 (para tus periféricos)</td><td>GPIO21 (SCK), GPIO20 (MOSI), GPIO19 (MISO); CE1 = GPIO17, CE2 = GPIO16</td><td>Bus auxiliar (<code>dtoverlay=spi1-3cs</code>), p. ej. para un display. Comparte pines con LED y pulsadores.</td></tr><tr><td>Alimentación</td><td>3,3 V · 5 V · GND <em>(J12)</em>; masa en TP1</td><td>Para la protoboard. La Raspberry se alimenta con 5 V (≥ 3 A) por USB-C. <strong>Usa los 3,3 V</strong> para lo que vaya a un GPIO.</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "titulo": "15.3 Activar los periféricos",
       "bloques": [
         {
           "tipo": "prosa",
@@ -38,7 +51,7 @@
       ]
     },
     {
-      "titulo": "15.3 Avisos de alimentación y seguridad eléctrica",
+      "titulo": "15.4 Avisos de alimentación y seguridad eléctrica",
       "bloques": [
         {
           "tipo": "nota",
@@ -47,7 +60,7 @@
       ]
     },
     {
-      "titulo": "15.4 Avisos por periférico",
+      "titulo": "15.5 Avisos por periférico",
       "bloques": [
         {
           "tipo": "prosa",
@@ -58,15 +71,15 @@
           "ordenada": false,
           "items": [
             "<strong>LED:</strong> tienen polaridad (solo lucen si el ánodo está hacia el pin que entrega la corriente) y van <strong>siempre con su resistencia limitadora</strong> (270 Ω en la HAT). En la HAT son activos a nivel alto (lucen con 1).",
-            "<strong>Conversor A/D (MCP3008):</strong> habilita el SPI con <code>raspi-config</code> y léelo con <code>gpiozero.MCP3008(channel=…)</code>. Conecta tus sensores a los canales <strong>CH0–CH6</strong> del bloque <em>ANALOG IN</em>: el <strong>CH7 está ocupado por el potenciómetro</strong> de la placa. El MCP3008 va por el <strong>SPI0</strong>, que se apropia de <strong>GPIO7</strong> (su CE1): mientras uses el A/D no podrás usar el pulsador de GPIO7.",
-            "<strong>PWM y servos:</strong> para regular intensidad de luz basta una frecuencia de unas pocas decenas de Hz (el ojo no aprecia parpadeos por encima de ~60 Hz); para <strong>motores</strong> se eligen frecuencias &gt; 20 kHz (fuera del rango audible). Si el servo tiembla, usa la <em>pin factory</em> de pigpio (recuerda <code>sudo pigpiod</code>).",
+            "<strong>Conversor A/D (MCP3008):</strong> habilita el SPI con <code>raspi-config</code> y léelo con <code>gpiozero.MCP3008(channel=…)</code>. Conecta tus sensores a los canales <strong>CH0–CH6</strong> del bloque <em>ANALOG IN</em>: el <strong>CH7 está ocupado por el potenciómetro</strong> de la placa. Va por el <strong>SPI0</strong>, y habilitar ese bus se apropia de GPIO7–GPIO11: mientras uses el A/D no podrás usar el pulsador <strong>SW1</strong> (GPIO7).",
+            "<strong>PWM y servos:</strong> para regular intensidad de luz basta una frecuencia de unas pocas decenas de Hz (el ojo no aprecia parpadeos por encima de ~60 Hz); para <strong>motores</strong> se eligen frecuencias &gt; 20 kHz (fuera del rango audible). Los conectores de servo J7 y J8 (GPIO14/15) están libres; J9 y J10 comparten pin con los LED D3 y D4. Si el servo tiembla, usa la <em>pin factory</em> de pigpio (recuerda <code>sudo pigpiod</code>).",
             "<strong>Motor con el L293D:</strong> el control de motores usa el integrado <strong>L293D</strong> (puente en H) en el zócalo <strong>U2</strong>; comprueba que está bien insertado antes de alimentar."
           ]
         }
       ]
     },
     {
-      "titulo": "15.5 Practicar sin la placa: el simulador",
+      "titulo": "15.6 Practicar sin la placa: el simulador",
       "bloques": [
         {
           "tipo": "prosa",
@@ -81,8 +94,10 @@
   ],
   "registros": {},
   "resumen": [
-    "<strong>Pines:</strong> 8 LED en GPIO20–27 (activos a nivel alto, 270 Ω); 4 pulsadores en GPIO7/16/17/19 (pull-up, activos a nivel bajo); MCP3008 (por SPI0, su CE1 ocupa <strong>GPIO7</strong> → conflicto con ese pulsador) con CH0–CH6 libres y <strong>CH7 = potenciómetro</strong>; I²C en GPIO2/3; SPI1 en GPIO21/20/19 (CE1=17, CE2=16); UART en /dev/serial0 (GPIO14/15); PWM HW en GPIO18 y GPIO13.",
+    "<strong>La tarjeta:</strong> la iMAT HAT va sobre el cabezal de 40 pines de la Raspberry Pi 4 y solo aporta cableado y dos integrados: el conversor A/D <strong>MCP3008</strong> (U1) y el doble puente en H <strong>L293D</strong> (U2). Sus bloques son DIGITAL (LED), DIGITAL (SW), ANALOG IN, DIGITAL (I2C), DIG (SERVO), MOTOR 1/2 + POWER (EXT), POWER y el punto de prueba TP1.",
+    "<strong>Pines:</strong> 8 LED en GPIO20–27 (activos a nivel alto, 270 Ω); 4 pulsadores en GPIO7/16/17/19 (sin pull-up en la placa, activos a nivel bajo); MCP3008 por SPI0 (CS = GPIO8) con CH0–CH6 libres y <strong>CH7 = potenciómetro</strong>; I²C en GPIO2/3; servos en GPIO14/15/22/23; motores con GPIO4/5/18 y GPIO6/12/13; UART en GPIO14/15.",
+    "<strong>Conflictos:</strong> habilitar el SPI ocupa GPIO7 y deja sin servicio a <strong>SW1</strong>; GPIO22/23 son a la vez servos (J9/J10) y LED (D3/D4); GPIO16–21 son el SPI1 si se activa. Cortar JP1/JP2 libera los pines de los LED.",
     "<strong>Activación:</strong> I²C/SPI/UART con <code>raspi-config</code>; PWM HW con <code>dtoverlay=pwm-2chan</code> en <code>/boot/config.txt</code>; <code>sudo pigpiod</code> para pigpio; trabaja en un <code>venv</code>.",
-    "<strong>Seguridad:</strong> nada de 5 V en un GPIO; masa común con la fuente de 12 V; los pines no mueven cargas de potencia (usa transistor o relé)."
+    "<strong>Seguridad:</strong> nada de 5 V en un GPIO; masa común con la fuente externa; los pines no mueven cargas de potencia (usa transistor o relé)."
   ]
 }

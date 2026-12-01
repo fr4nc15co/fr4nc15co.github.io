@@ -196,6 +196,8 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
     });
 
     if (MPI.resaltarTodo) MPI.resaltarTodo(main);
+    if (MPI.anadirBotonesCopiar) MPI.anadirBotonesCopiar(main);
+    if (MPI.envolverTablas) MPI.envolverTablas(main);
     montarComponentes(main);
     main.scrollTop = 0;
     window.scrollTo(0, 0);
