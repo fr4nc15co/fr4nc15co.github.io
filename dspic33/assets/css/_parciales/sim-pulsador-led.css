@@ -11,7 +11,7 @@
 .spl-r rect { transition: stroke-width .2s; }
 
 .spl-sw-dot { transition: fill .15s; }
-.spl-sw-brazo { transform-origin: 60px 130px; transition: transform .15s ease-out; }
+.spl-sw-brazo { transition: transform .15s ease-out; }
 .spl-sw.spl-sw-cerrado .spl-sw-brazo { transform: rotate(-28deg); stroke: var(--acento); }
 .spl-sw.spl-sw-cerrado .spl-sw-dot { fill: var(--acento); }
 

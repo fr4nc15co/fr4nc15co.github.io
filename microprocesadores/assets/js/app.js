@@ -49,20 +49,15 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
   }
 
   function vistaInicio() {
-    var hechos = MPI.temas.filter(function (t) { return t.disponible; }).length;
     var html = '<header class="mpi-hero">' +
       '<h1>Microprocesadores — PIC32MX230F064D</h1>' +
       '<p class="mpi-sub">Web interactiva de estudio: teoría, visualizadores de registros, simuladores y ejercicios de diseño de drivers.</p>' +
-      '<p class="mpi-progreso">' + hechos + ' de ' + MPI.temas.length + ' temas disponibles</p>' +
       // Modo examen oculto por el momento (la ruta #/examen sigue operativa):
       // '<p><a class="mpi-boton-examen" href="#/examen">🎓 Modo examen — 10 preguntas al azar, con nota</a></p>' +
       '</header><div class="mpi-tarjetas">';
     MPI.temas.forEach(function (t) {
-      var estado = t.disponible ? 'Disponible' : 'En construcción';
       html += '<a class="mpi-tarjeta' + (t.disponible ? '' : ' mpi-tarjeta-pendiente') + '" href="#/tema/' + t.slug + '">' +
-        '<span class="mpi-tarjeta-num">Tema ' + t.num +
-          '<span class="mpi-punto' + (t.disponible ? '' : ' mpi-punto-pendiente') + '" title="' + estado + '" aria-label="' + estado + '"></span>' +
-        '</span>' +
+        '<span class="mpi-tarjeta-num">Tema ' + t.num + '</span>' +
         '<span class="mpi-tarjeta-tit">' + t.titulo + '</span>' +
         (t.disponible ? '' : '<span class="mpi-tarjeta-est">En construcción</span>') +
         '</a>';

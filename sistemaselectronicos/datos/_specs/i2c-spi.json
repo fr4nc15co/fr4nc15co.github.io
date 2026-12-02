@@ -75,6 +75,10 @@
           "html": "<p>Tramas típicas (blanco = maestro, gris = esclavo):</p><table class=\"tabla-datos\"><thead><tr><th>Operación</th><th>Trama en el bus</th></tr></thead><tbody><tr><td>Escritura</td><td><code>S · Slave+Wr · A · Reg · A · Data · A · P</code></td></tr><tr><td>Lectura</td><td><code>S · Slave+Wr · A · Reg · A · RS · Slave+Rd · A · Data · NA · P</code></td></tr></tbody></table><p>En la lectura, tras enviar la dirección del registro se genera un START repetido y se reenvía la dirección con <strong>R/W = 1</strong>; a partir de ahí es el esclavo quien transmite. Cuando el maestro no quiere más bytes responde con un <strong>NACK</strong> y cierra con STOP.</p>"
         },
         {
+          "tipo": "prosa",
+          "html": "<p>Míralo en marcha: primero una <strong>escritura</strong> al esclavo 0x48 (dirección, ACK, dato, ACK) y después la <strong>lectura</strong> de un registro del 0x68 con START repetido (RS), tal como en la tabla de arriba. Fíjate en que el maestro no envía nada hasta recibir el ACK y en que la lectura termina con NACK.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"i2c\",\"nombre\":\"I²C\"}'></div>"
+        },
+        {
           "tipo": "nota",
           "html": "<strong>Auto-incremento del registro.</strong> En casi todos los chips I²C, si tras escribir (o leer) un registro se siguen enviando (o leyendo) bytes, estos van a los <strong>registros consecutivos</strong> sin tener que reenviar la dirección de registro. Por eso, para leer los seis registros de aceleración del ADXL345 (0x32 a 0x37) basta con posicionarse en <code>0x32</code> y leer 6 bytes seguidos: el chip devuelve 0x32, 0x33, …, 0x37 de corrido."
         },
@@ -129,6 +133,10 @@
         {
           "tipo": "prosa",
           "html": "<p>El protocolo es tan sencillo que casi no existe: (1) el maestro <strong>baja SS</strong> para avisar al esclavo de que empieza la transmisión; (2) genera el reloj para ir desplazando los datos; (3) al acabar, <strong>sube SS</strong> para deseleccionar al esclavo.</p>"
+        },
+        {
+          "tipo": "prosa",
+          "html": "<p>Míralo en marcha con dos esclavos conectados en paralelo: el maestro baja la SS del esclavo elegido y, mientras genera el reloj, un byte sale por MOSI y otro entra por MISO a la vez. Al final, una <strong>lectura</strong>: para recibir, el maestro tiene que enviar un byte <em>dummy</em>.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"spi\",\"cs\":\"SS\"}'></div>"
         }
       ]
     },

@@ -83,7 +83,7 @@ MPI.componentes = MPI.componentes || {};
       s += '<g class="spl-sw">' +
              hilo(60, yNodo, 60, 130) +
              '<circle class="spl-sw-dot" cx="60" cy="130" r="3" fill="var(--txt-2)"/>' +
-             '<line class="spl-sw-brazo" x1="60" y1="130" x2="80" y2="152" stroke="var(--txt-2)" stroke-width="2"/>' +
+             '<line class="spl-sw-brazo" x1="60" y1="130" x2="80" y2="152" stroke="var(--txt-2)" stroke-width="2" style="transform-origin:60px 130px"/>' +
            '</g>';
       s += hilo(60, 152, 60, yBot);
       // C13: condensador de 100 nF en paralelo con el pulsador (antirrebote parcial)
@@ -93,7 +93,7 @@ MPI.componentes = MPI.componentes || {};
       s += '<g class="spl-sw">' +
              hilo(60, yTop, 60, 38) +
              '<circle class="spl-sw-dot" cx="60" cy="38" r="3" fill="var(--txt-2)"/>' +
-             '<line class="spl-sw-brazo" x1="60" y1="38" x2="80" y2="60" stroke="var(--txt-2)" stroke-width="2"/>' +
+             '<line class="spl-sw-brazo" x1="60" y1="38" x2="80" y2="60" stroke="var(--txt-2)" stroke-width="2" style="transform-origin:60px 38px"/>' +
            '</g>';
       s += hilo(60, 60, 60, yNodo);
       s += hilo(60, yNodo, 60, 142);

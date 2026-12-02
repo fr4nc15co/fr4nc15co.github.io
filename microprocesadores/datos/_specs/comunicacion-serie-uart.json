@@ -75,6 +75,10 @@
           ]
         },
         {
+          "tipo": "prosa",
+          "html": "<p>Míralo en marcha: cada dispositivo envía su trama por su TX hacia el RX del otro, sin reloj y en los dos sentidos a la vez.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"uart\"}'></div>"
+        },
+        {
           "tipo": "nota",
           "html": "Los <strong>baudios</strong> son transiciones por segundo e incluyen los bits de start y stop. A 9600 baudios en 8N1 (10 bits por byte) se transfieren 960&nbsp;bytes/s."
         }

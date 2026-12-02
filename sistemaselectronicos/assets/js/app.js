@@ -12,8 +12,7 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
 // --- Personaliza tu asignatura aquí ---------------------------------------
 MPI.config = {
   titulo: 'Sistemas Electrónicos',
-  subtitulo: 'IMAT · ICAI — Estudio por temas con Raspberry Pi y Python: teoría, simuladores y ejercicios.',
-  mostrarExamen: false   // botón «modo examen» en la portada
+  subtitulo: 'IMAT · ICAI — Estudio por temas con Raspberry Pi y Python: teoría, simuladores y ejercicios.'
 };
 // --------------------------------------------------------------------------
 
@@ -60,21 +59,13 @@ MPI.config = {
   }
 
   function vistaInicio() {
-    var hechos = MPI.temas.filter(function (t) { return t.disponible; }).length;
     var html = '<header class="mpi-hero">' +
       '<h1>' + MPI.config.titulo + '</h1>' +
       '<p class="mpi-sub">' + MPI.config.subtitulo + '</p>' +
-      '<p class="mpi-progreso">' + hechos + ' de ' + MPI.temas.length + ' temas disponibles</p>' +
-      (MPI.config.mostrarExamen
-        ? '<p><a class="mpi-boton-examen" href="#/examen">🎓 Modo examen — 10 preguntas al azar, con nota</a></p>'
-        : '') +
       '</header><div class="mpi-tarjetas">';
     MPI.temas.forEach(function (t) {
-      var estado = t.disponible ? 'Disponible' : 'En construcción';
       html += '<a class="mpi-tarjeta' + (t.disponible ? '' : ' mpi-tarjeta-pendiente') + '" href="#/tema/' + t.slug + '">' +
-        '<span class="mpi-tarjeta-num">Tema ' + t.num +
-          '<span class="mpi-punto' + (t.disponible ? '' : ' mpi-punto-pendiente') + '" title="' + estado + '" aria-label="' + estado + '"></span>' +
-        '</span>' +
+        '<span class="mpi-tarjeta-num">Tema ' + t.num + '</span>' +
         '<span class="mpi-tarjeta-tit">' + t.titulo + '</span>' +
         (t.disponible ? '' : '<span class="mpi-tarjeta-est">En construcción</span>') +
         '</a>';

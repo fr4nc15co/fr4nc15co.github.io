@@ -39,6 +39,10 @@
         {
           "tipo": "prosa",
           "html": "<p>El bit de stop es normalmente de 1 bit, pero en algunos sistemas lentos puede ser de 1,5 o 2 bits. Mueve el formato, la paridad y los baudios en el visualizador para ver la trama, cuántos bits ocupa y cuánto dura cada bit y la trama completa:</p>\n<div class=\"mpi-mount\" data-componente=\"trama-uart\" data-config='{}'></div>"
+        },
+        {
+          "tipo": "prosa",
+          "html": "<p>Míralo en marcha entre dos dispositivos: cada uno envía su trama por su TX hacia el RX del otro (hilos cruzados), sin reloj y en los dos sentidos a la vez.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"uart\"}'></div>"
         }
       ]
     },

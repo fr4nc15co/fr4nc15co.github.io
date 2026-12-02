@@ -177,6 +177,10 @@
         },
         {
           "tipo": "prosa",
+          "html": "<p>Míralo en marcha: primero una <strong>escritura</strong> al esclavo 0x48 (dirección, ACK, dato, ACK) y después la <strong>lectura</strong> de un registro del 0x68 con repeated start, tal como en la secuencia de arriba. Fíjate en que el maestro no envía nada hasta recibir el ACK y en que la lectura termina con NACK.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"i2c\"}'></div>"
+        },
+        {
+          "tipo": "prosa",
           "html": "<p><strong>Arbitraje</strong> (solo importa con varios maestros): el reloj se <strong>sincroniza</strong> solo — cada maestro, al soltar SCL, espera a que la línea suba <em>de verdad</em> antes de contar su tiempo en alto. En SDA cada maestro <strong>compara lo que envía con lo que hay</strong>: si transmite un 1 y lee un 0, otro maestro está pisando el bus y deja de transmitir (aunque sigue escuchando por si el mensaje es para él). Gana quien escribe a la <strong>dirección más baja</strong>.</p>"
         },
         {
@@ -349,6 +353,10 @@
         {
           "tipo": "prosa",
           "html": "<p>El protocolo es mínimo: el maestro <strong>baja la SS</strong> del esclavo elegido, genera el reloj mientras se desplazan los datos y <strong>sube la SS</strong> al terminar para que el esclavo «descanse». No hay direcciones, ni ACK, ni arbitraje: la selección es puramente hardware. Si escasean pines, los esclavos pueden conectarse en <strong>daisy chain</strong> (en cascada: la salida de datos de uno a la entrada del siguiente, compartiendo una única SS).</p>"
+        },
+        {
+          "tipo": "prosa",
+          "html": "<p>Míralo en marcha: el maestro baja el CS del esclavo elegido y, mientras genera el reloj, un byte sale por MOSI y otro entra por MISO a la vez. Al final, una <strong>lectura</strong>: para recibir, el maestro tiene que enviar un byte <em>dummy</em>.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"spi\"}'></div>"
         },
         {
           "tipo": "prosa",

@@ -702,7 +702,7 @@ MPI.componentes = MPI.componentes || {};
       '</div>' +
       '<p class="ptb-aviso"><strong>Orden de los LEDs.</strong> El texto del anexo C dice que los LEDs «D6-D9» están conectados a «RB12 a RB15», pero el esquema de la tarjeta (figura 126) los conecta en <strong>orden inverso</strong>: D6 = RB15, D7 = RB14, D8 = RB13, D9 = RB12. Aquí se usa el orden del esquema.</p>';
     if (cfg.tabla !== false) {
-      html += '<details class="ptb-tabla-det" open><summary>Los 28 pines del micro en la tarjeta</summary>' +
+      html += '<details class="ptb-tabla-det"><summary>Los 28 pines del micro en la tarjeta</summary>' +
         '<p class="ptb-libres"><strong>Libres</strong> (sin nada en la tarjeta, todos en los conectores de expansión): RA0-RA4, RB6-RB11 (11 pines). ' +
         '<strong>Se liberan quitando un puente</strong>: RB2 (JP1), RB3 (JP2), RB12-RB15 (JP3). <strong>Ocupados</strong>: RB0/RB1 por la programación (P4) y RB4/RB5 por la UART. ' +
         'Entre paréntesis, el pin equivalente de Arduino.</p>' +

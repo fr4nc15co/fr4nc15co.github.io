@@ -108,6 +108,10 @@
         },
         {
           "tipo": "prosa",
+          "html": "<p>Míralo en marcha: cada dispositivo envía su trama por su TX hacia el RX del otro (en el dsPIC, U1TX y U1RX), sin reloj y en los dos sentidos a la vez.</p><div class=\"mpi-mount\" data-componente=\"protocolo-en-accion\" data-config='{\"protocolo\":\"uart\"}'></div>"
+        },
+        {
+          "tipo": "prosa",
           "html": "<p>Con 8N1 cada carácter ocupa <strong>10 bits</strong> (1 start + 8 datos + 1 stop). A 38 400 baudios cada bit dura 1/38 400 s ≈ 26,04 µs, y el carácter completo:</p>"
         },
         {
