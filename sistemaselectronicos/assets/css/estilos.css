@@ -682,6 +682,56 @@ math.formula { font-size: 1.3rem; margin: 1rem 0; color: var(--txt); display: bl
 /* Bloque de código Python equivalente */
 .dv-codigo { margin: .6rem 0 0; }
 
+/* === Componente: divisor de corriente en vivo (divisor-corriente) === */
+.mpi-divisor-corriente { background: var(--bg-2); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1.2rem 0; }
+.dc-cuerpo { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: flex-start; }
+.dc-esquema { flex: 0 0 260px; max-width: 100%; }
+.dc-svg { width: 260px; max-width: 100%; height: auto; display: block; }
+.dc-panel { flex: 1 1 240px; min-width: 220px; display: flex; flex-direction: column; gap: .9rem; }
+.dc-ctrl { display: flex; flex-direction: column; gap: .3rem; }
+.dc-lab { font-size: .88rem; color: var(--txt-2); }
+.dc-lab strong { font-family: var(--mono); color: var(--num); font-weight: 600; }
+.dc-c1 { color: var(--acento-2); }
+.dc-c2 { color: var(--azul-cl); }
+.dc-panel input[type="range"] { width: 100%; accent-color: var(--acento); }
+.dc-botones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .2rem; }
+.dc-preset, .dc-reset { background: var(--bg-3); border: 1px solid var(--borde); color: var(--txt); padding: .4rem .7rem; border-radius: 6px; cursor: pointer; font-size: .8rem; font-family: var(--sans); transition: border-color .15s, color .15s; }
+.dc-preset:hover, .dc-reset:hover { border-color: var(--acento); color: var(--acento); }
+.dc-preset { border-color: var(--amarillo); color: var(--amarillo); }
+.dc-preset:hover { background: rgba(220,220,170,.12); }
+
+/* Fórmula con valores sustituidos */
+.dc-formula { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.1rem 0 .6rem; padding: .7rem .9rem; background: var(--bg-3); border: 1px solid var(--borde); border-radius: 8px; font-family: var(--mono); font-size: .92rem; color: var(--txt); }
+.dc-fmla, .dc-fmla-num { display: inline-flex; align-items: center; gap: .35rem; }
+.dc-fmla-num { color: var(--txt-2); }
+.dc-fmla-num strong { color: var(--verde); font-weight: 700; }
+.dc-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.2; }
+.dc-num { padding: 0 .35rem; }
+.dc-den { padding: .05rem .35rem 0; border-top: 1px solid var(--txt-2); }
+
+/* Barras de reparto: cada rama, proporcional a su parte de I */
+.dc-barras { display: flex; flex-direction: column; gap: .55rem; margin: .6rem 0; }
+.dc-barra { display: grid; grid-template-columns: 5.5rem 1fr 6.5rem; align-items: center; gap: .6rem; font-size: .85rem; }
+.dc-barra-tit { font-weight: 600; }
+.dc-barra-pista { height: 14px; background: var(--bg-3); border: 1px solid var(--borde); border-radius: 7px; overflow: hidden; }
+.dc-barra-fill { height: 100%; width: 100%; border-radius: 7px; transform-origin: left center; transform: scaleX(0); transition: transform .2s; }
+.dc-fill1 { background: var(--acento-2); }
+.dc-fill2 { background: var(--azul-cl); }
+.dc-barra-val { font-family: var(--mono); font-size: .88rem; text-align: right; }
+
+/* Tarjetas de resultado */
+.dc-resultados { display: flex; flex-wrap: wrap; gap: .7rem; margin: .6rem 0; }
+.dc-res { flex: 1 1 120px; display: flex; flex-direction: column; gap: .2rem; background: var(--bg-3); border: 1px solid var(--borde); border-radius: 8px; padding: .55rem .7rem; }
+.dc-res-tit { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--txt-tenue); }
+.dc-res strong { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; }
+.dc-res-i1 strong { color: var(--acento-2); }
+.dc-res-i2 strong { color: var(--azul-cl); }
+.dc-res-v strong { color: var(--amarillo); }
+
+.dc-nota { margin: .6rem 0; }
+.dc-codigo { margin: .6rem 0 0; }
+
+
 
 /* transitorio-rc */
 .mpi-transitorio-rc { background: var(--bg-2); border: 1px solid var(--borde); border-radius: 10px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
@@ -1301,3 +1351,30 @@ math.formula { font-size: 1.3rem; margin: 1rem 0; color: var(--txt); display: bl
 @media (prefers-reduced-motion: reduce) {
   .cp-hilo.cp-reloj.cp-activo { animation: none; }
 }
+
+/* ---------- Guía paso a paso: Thévenin / Norton (guia-equivalente.js) ---------- */
+.mpi-guia-paso { background: var(--bg-2); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; margin: 1.2rem 0; }
+.gp-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.gp-preset, .gp-prev, .gp-next { background: var(--bg-3); border: 1px solid var(--borde); color: var(--txt); padding: .4rem .75rem; border-radius: 6px; cursor: pointer; font-size: .82rem; font-family: var(--sans); transition: border-color .15s, color .15s; }
+.gp-preset:hover, .gp-prev:hover:not(:disabled), .gp-next:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+.gp-preset.on { border-color: var(--amarillo); color: var(--amarillo); }
+.gp-prev:disabled, .gp-next:disabled { opacity: .4; cursor: default; }
+.gp-dots { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.gp-dot { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--borde); background: var(--bg-3); color: var(--txt-2); font-family: var(--mono); font-size: .8rem; cursor: pointer; }
+.gp-dot.done { color: var(--verde); border-color: var(--verde); }
+.gp-dot.on { background: var(--acento); border-color: var(--acento); color: var(--bg); font-weight: 700; }
+.gp-cuerpo { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: flex-start; }
+.gp-esq { flex: 0 1 380px; min-width: 260px; max-width: 100%; }
+.gp-svg, .gp-svg-dip { width: 100%; height: auto; display: block; }
+.gp-txt { flex: 1 1 260px; min-width: 240px; }
+.gp-tit { margin: 0 0 .4rem; font-size: 1rem; color: var(--acento); }
+.gp-x { margin: 0 0 .7rem; color: var(--txt); font-size: .92rem; line-height: 1.5; }
+.gp-fmla { font-family: var(--mono); font-size: .9rem; color: var(--txt); background: var(--bg-3); border: 1px solid var(--borde); border-radius: 8px; padding: .6rem .8rem; margin: .6rem 0; }
+.gp-fmla strong { color: var(--verde); }
+.gp-extra { margin-top: .6rem; }
+.gp-ctrl { display: flex; flex-direction: column; gap: .3rem; }
+.gp-lab { font-size: .88rem; color: var(--txt-2); }
+.gp-lab strong { font-family: var(--mono); color: var(--verde); font-weight: 600; }
+.gp-rc { width: 100%; accent-color: var(--acento); }
+.gp-nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1rem; border-top: 1px solid var(--borde); padding-top: .8rem; flex-wrap: wrap; }
+.gp-n { font-family: var(--mono); font-size: .8rem; color: var(--txt-2); }
