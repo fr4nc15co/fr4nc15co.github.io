@@ -1089,6 +1089,12 @@
             gap: 0 40px;
         }
 
+        .course-board { width: 100%; height: 128px; object-fit: contain; margin-bottom: 18px; }
+        .course-catalog { margin-top: 12px; color: var(--link); font-size: .95rem; }
+        @media (min-width: 901px) {
+            .teaching-grid.courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        }
+
         .teaching-card {
             padding: 20px 0 24px;
             border-top: 1px solid var(--rule);
@@ -1906,49 +1912,56 @@
 
             <!-- Teaching Section -->
             <section id="teaching" role="tabpanel" aria-labelledby="tab-teaching" hidden>
-                <h2 data-i18n="teachingHeading">Teaching – ICAI</h2>
-                <div class="teaching-grid">
+                <h2 data-i18n="teachingHeading">Courses · ICAI</h2>
+                <div class="teaching-grid courses">
                 <div class="teaching-card">
+                    <img class="course-board" src="/microprocesadores/assets/img/placa-pic32.svg" alt="" loading="lazy">
                     <h3><i class="fas fa-microchip" aria-hidden="true"></i> <span data-i18n="microTitle">Microprocesadores PIC32MX</span></h3>
                     <p class="subtitle" data-i18n="interactivePlatform">Interactive Educational Platform</p>
                     <p data-i18n="microDesc">Interactive web with teaching materials, simulators, practical exercises and virtual laboratories for teaching microprocessor architecture, peripherals and systems.</p>
                     <a href="/microprocesadores/" class="btn">
                         <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
                     </a>
+                    <a class="course-catalog" href="/microprocesadores/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
                 </div>
                 <div class="teaching-card">
-                    <h3><i class="fas fa-microchip" aria-hidden="true"></i> <span data-i18n="seTitle">Sistemas Electrónicos PI 4</span></h3>
-                    <p class="subtitle" data-i18n="interactivePlatform">Interactive Educational Platform</p>
-                    <p data-i18n="seDesc">Interactive web with teaching materials, simulators, practical exercises and virtual laboratories for teaching electronic systems and peripherals.</p>
-                    <a href="/sistemaselectronicos/" class="btn">
-                        <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
-                    </a>
-                </div>
-
-                <div class="teaching-card">
-                    <h3><i class="fas fa-gamepad" aria-hidden="true"></i> <span data-i18n="gameTitle">Microprocessor Game</span></h3>
-                    <p class="subtitle" data-i18n="gamificationPlatform">Interactive Game</p>
-                    <p data-i18n="gameDesc">Educational game for learning microprocessor concepts through gameplay. Explore the ICAI campus, complete challenges, and master embedded systems in an engaging way.</p>
-                    <a href="/game_micros/" class="btn">
-                        <i class="fas fa-play" aria-hidden="true"></i> <span data-i18n="playGame">Play Game</span>
-                    </a>
-                </div>
-
-                <div class="teaching-card">
+                    <img class="course-board" src="/dspic33/assets/img/placa-dspic33.svg" alt="" loading="lazy">
                     <h3><i class="fas fa-microchip" aria-hidden="true"></i> <span data-i18n="dspicTitle">Microprocesadores dsPIC33 e Intro C++</span></h3>
                     <p class="subtitle" data-i18n="interactivePlatform">Interactive Educational Platform</p>
                     <p data-i18n="dspicDesc">Interactive web with teaching materials, simulators, practical exercises and virtual laboratories for dsPIC33 microcontrollers and an introduction to C++ programming.</p>
                     <a href="/dspic33/" class="btn">
                         <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
                     </a>
+                    <a class="course-catalog" href="/dspic33/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
+                </div>
+                <div class="teaching-card">
+                    <img class="course-board" src="/sistemaselectronicos/assets/img/hat-imat.svg" alt="" loading="lazy">
+                    <h3><i class="fas fa-microchip" aria-hidden="true"></i> <span data-i18n="seTitle">Sistemas Electrónicos PI 4</span></h3>
+                    <p class="subtitle" data-i18n="interactivePlatform">Interactive Educational Platform</p>
+                    <p data-i18n="seDesc">Interactive web with teaching materials, simulators, practical exercises and virtual laboratories for teaching electronic systems and peripherals.</p>
+                    <a href="/sistemaselectronicos/" class="btn">
+                        <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
+                    </a>
+                    <a class="course-catalog" href="/sistemaselectronicos/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
+                </div>
                 </div>
 
+                <h2 data-i18n="labHeading">Virtual lab and game</h2>
+                <div class="teaching-grid">
                 <div class="teaching-card">
                     <h3><i class="fas fa-flask" aria-hidden="true"></i> <span data-i18n="labSimTitle">ICAI Interactive Lab</span></h3>
                     <p class="subtitle" data-i18n="labSimSubtitle">Lab Simulator</p>
                     <p data-i18n="labSimDesc">Interactive simulator of the ICAI lab boards to practise with them right from the browser.</p>
                     <a href="https://icai-interactive-lab.netlify.app/" class="btn" target="_blank" rel="noopener">
                         <i class="fas fa-up-right-from-square" aria-hidden="true"></i> <span data-i18n="openSimulator">Open simulator</span>
+                    </a>
+                </div>
+                <div class="teaching-card">
+                    <h3><i class="fas fa-gamepad" aria-hidden="true"></i> <span data-i18n="gameTitle">Microprocessor Game</span></h3>
+                    <p class="subtitle" data-i18n="gamificationPlatform">Interactive Game</p>
+                    <p data-i18n="gameDesc">Educational game for learning microprocessor concepts through gameplay. Explore the ICAI campus, complete challenges, and master embedded systems in an engaging way.</p>
+                    <a href="/game_micros/" class="btn">
+                        <i class="fas fa-play" aria-hidden="true"></i> <span data-i18n="playGame">Play Game</span>
                     </a>
                 </div>
                 </div>
@@ -2536,7 +2549,9 @@
                 profilesLabel: 'Profiles',
                 collabHeading: 'Work with us',
                 collabClose: 'Tell me the problem you&rsquo;re working on and where you see the overlap. I usually reply within a week.',
-                teachingHeading: 'Teaching – ICAI',
+                teachingHeading: 'Courses · ICAI',
+                labHeading: 'Virtual lab and game',
+                catalogLink: 'Interactive catalog',
                 present: 'Present',
                 microTitle: 'Microprocesadores PIC32MX',
                 interactivePlatform: 'Interactive Educational Platform',
@@ -2671,7 +2686,9 @@
                 profilesLabel: 'Perfiles',
                 collabHeading: 'Colabora con nosotros',
                 collabClose: 'Cuéntame el problema en el que trabajas y dónde ves el punto en común. Suelo responder en menos de una semana.',
-                teachingHeading: 'Docencia – ICAI',
+                teachingHeading: 'Asignaturas · ICAI',
+                labHeading: 'Laboratorio virtual y juego',
+                catalogLink: 'Catálogo de interactivos',
                 present: 'Actualidad',
                 microTitle: 'Microprocesadores PIC32MX',
                 interactivePlatform: 'Plataforma educativa interactiva',

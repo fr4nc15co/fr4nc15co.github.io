@@ -52,8 +52,6 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
     var html = '<header class="mpi-hero">' +
       '<h1>Microprocesadores — PIC32MX230F064D</h1>' +
       '<p class="mpi-sub">Web interactiva de estudio: teoría, visualizadores de registros, simuladores y ejercicios de diseño de drivers.</p>' +
-      // Modo examen oculto por el momento (la ruta #/examen sigue operativa):
-      // '<p><a class="mpi-boton-examen" href="#/examen">🎓 Modo examen — 10 preguntas al azar, con nota</a></p>' +
       '</header><div class="mpi-tarjetas">';
     MPI.temas.forEach(function (t) {
       html += '<a class="mpi-tarjeta' + (t.disponible ? '' : ' mpi-tarjeta-pendiente') + '" href="#/tema/' + t.slug + '">' +
@@ -62,7 +60,7 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
         (t.disponible ? '' : '<span class="mpi-tarjeta-est">En construcción</span>') +
         '</a>';
     });
-    html += '</div>';
+    html += '</div><a class="mpi-catalogo" href="#/interactivos">Catálogo de interactivos →</a>';
     html += '<section class="mpi-inicio-seccion"><h2>Antes de ir a clase</h2>' +
       '<p>10 minutos de podcast — lo principal de cada tema en Spotify:</p>' +
       '<iframe style="border-radius:12px; margin-top:1em;" src="https://open.spotify.com/embed/show/71kXCYVjY8jtbpBc2Z9AhU?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
@@ -164,10 +162,19 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
   function enrutar() {
     var main = $('#mpi-main');
     var hash = location.hash || '#/';
-    var m = hash.match(/^#\/tema\/(.+)$/);
+    var m = hash.match(/^#\/tema\/([^?]+)(?:\?interactivo=(\d+))?$/);
+    var catalogo = hash === '#/interactivos';
+    var acceso = document.querySelector('.mpi-sidebar .mpi-catalogo');
+    if (catalogo) acceso.setAttribute('aria-current', 'page');
+    else acceso.removeAttribute('aria-current');
+    document.querySelector('.mpi-layout').classList.remove('mpi-sidebar-abierta');
     var pageTitle = 'Microprocesadores · PIC32MX230F064D';
     var pagePath = '/microprocesadores/' + (hash === '#/' ? '' : hash.slice(1));
-    if (hash === '#/examen' && MPI.vistaExamen) {
+    if (catalogo) {
+      MPI.vistaCatalogo(main);
+      marcarActivo(null);
+      pageTitle = 'Interactivos · ' + pageTitle;
+    } else if (hash === '#/examen' && MPI.vistaExamen) {
       MPI.vistaExamen(main);
       marcarActivo(null);
       pageTitle = 'Modo examen · Microprocesadores';
@@ -197,6 +204,15 @@ MPI.contenidoTemas = MPI.contenidoTemas || {};
     main.scrollTop = 0;
     window.scrollTo(0, 0);
     activarToc(main);
+    if (m && m[2] !== undefined) {
+      var destino = main.querySelectorAll('.mpi-tema .mpi-mount')[Number(m[2])];
+      if (destino) {
+        destino.dataset.destino = '';
+        destino.tabIndex = -1;
+        destino.focus({ preventScroll: true });
+        destino.scrollIntoView({ block: 'start' });
+      }
+    }
   }
 
   // Índice lateral del tema: salto suave al hacer click + scroll-spy que

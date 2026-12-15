@@ -70,7 +70,7 @@ MPI.config = {
         (t.disponible ? '' : '<span class="mpi-tarjeta-est">En construcción</span>') +
         '</a>';
     });
-    html += '</div>';
+    html += '</div><a class="mpi-catalogo" href="#/interactivos">Catálogo de interactivos →</a>';
 
     html += '<section class="mpi-inicio-seccion"><h2>Antes de ir a clase</h2>' +
       '<p>10 minutos de podcast — lo principal de cada tema en Spotify:</p>' +
@@ -166,10 +166,19 @@ MPI.config = {
   function enrutar() {
     var main = $('#mpi-main');
     var hash = location.hash || '#/';
-    var m = hash.match(/^#\/tema\/(.+)$/);
+    var m = hash.match(/^#\/tema\/([^?]+)(?:\?interactivo=(\d+))?$/);
+    var catalogo = hash === '#/interactivos';
+    var acceso = document.querySelector('.mpi-sidebar .mpi-catalogo');
+    if (catalogo) acceso.setAttribute('aria-current', 'page');
+    else acceso.removeAttribute('aria-current');
+    document.querySelector('.mpi-layout').classList.remove('mpi-sidebar-abierta');
     var pageTitle = 'Sistemas Electrónicos';
     var pagePath = '/sistemaselectronicos/' + (hash === '#/' ? '' : hash.slice(1));
-    if (hash === '#/examen' && MPI.vistaExamen) {
+    if (catalogo) {
+      MPI.vistaCatalogo(main);
+      marcarActivo(null);
+      pageTitle = 'Interactivos · ' + pageTitle;
+    } else if (hash === '#/examen' && MPI.vistaExamen) {
       MPI.vistaExamen(main);
       marcarActivo(null);
       pageTitle = 'Modo examen · Sistemas Electrónicos';
@@ -197,6 +206,15 @@ MPI.config = {
     main.scrollTop = 0;
     window.scrollTo(0, 0);
     activarToc(main);
+    if (m && m[2] !== undefined) {
+      var destino = main.querySelectorAll('.mpi-tema .mpi-mount')[Number(m[2])];
+      if (destino) {
+        destino.dataset.destino = '';
+        destino.tabIndex = -1;
+        destino.focus({ preventScroll: true });
+        destino.scrollIntoView({ block: 'start' });
+      }
+    }
   }
 
   // Índice lateral del tema: salto suave al hacer click + scroll-spy que

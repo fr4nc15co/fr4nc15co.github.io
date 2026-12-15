@@ -1,0 +1,17 @@
+.mpi-catalogo { display: block; padding: .65rem 1rem; color: var(--acento); font-weight: 600; }
+.mpi-catalogo[aria-current], .mpi-catalogo:hover { background: var(--bg-3); }
+.mpi-tarjetas + .mpi-catalogo { display: inline-block; margin-top: .8rem; border: 1px solid var(--acento); border-radius: 6px; }
+.catalogo-filtros { display: flex; gap: .75rem; flex-wrap: wrap; }
+.catalogo-filtros > * {
+  flex: 1 1 16rem; min-width: 0; max-width: 100%; padding: .75rem;
+  font: inherit; background: var(--bg-2); color: var(--txt); border: 1px solid var(--borde); border-radius: 6px;
+}
+.catalogo-lista h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+.catalogo-lista a {
+  display: block; position: relative; padding: .8rem 2rem .8rem .85rem;
+  border-top: 1px solid var(--borde); color: var(--acento); overflow-wrap: anywhere;
+}
+.catalogo-lista a::after { content: '→'; position: absolute; right: .6rem; top: .8rem; }
+.catalogo-lista a:hover, .catalogo-lista a:focus-visible { background: var(--bg-2); }
+.catalogo-lista small { display: block; color: var(--txt-2); }
+.mpi-mount[data-destino] { scroll-margin-top: 4rem; outline: 1px solid var(--acento); outline-offset: 3px; }
