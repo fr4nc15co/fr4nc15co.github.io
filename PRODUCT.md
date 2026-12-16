@@ -25,7 +25,7 @@ A single person who works in two worlds, both from first-hand work: energy syste
 
 ## Operating Context
 
-- Three tab-sections in one page: Research (`#research`), Teaching (`#teaching`), CV (`#cv`), linkable by URL hash.
+- Five tab-sections in one page: Research (`#research`), Publications (`#publications`), Teaching (`#teaching`), Tools (`#tools`), CV (`#cv`), linkable by URL hash. Personal software lives in Tools, not Teaching.
 - Linked teaching subsites live in the same repository: `/microprocesadores/`, `/sistemaselectronicos/`, `/game_micros/` (a PWA).
 - Visitors arrive from search engines, AI assistants, university pages, course platforms and academic profile links.
 

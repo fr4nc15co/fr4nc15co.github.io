@@ -707,8 +707,15 @@
             margin: 0 auto 48px;
             padding: 0 24px;
             background: var(--paper);
-            border-bottom: 1px solid var(--rule);
+            /* Inset rule instead of a border so the clipped scroll box still shows the marker over it */
+            box-shadow: inset 0 -1px 0 var(--rule);
+            /* Five tabs: on narrow screens the bar scrolls sideways instead of wrapping */
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
         }
+
+        .nav-tabs::-webkit-scrollbar { display: none; }
 
         .nav-tab {
             font-family: var(--font-display);
@@ -742,7 +749,7 @@
         .nav-indicator {
             position: absolute;
             left: 0;
-            bottom: -1px;
+            bottom: 0;
             width: 1px;
             height: 3px;
             background: var(--solar);
@@ -1309,8 +1316,9 @@
             .links-more summary { min-height: 44px; }
             .links-more { flex-basis: 100%; line-height: 1.5; }
             .links-primary { gap: 0 16px; font-size: 1rem; }
-            .nav-tab { padding: 12px 12px 10px; font-size: 1rem; }
+            .nav-tab { padding: 12px 10px 10px; font-size: 1rem; }
             .nav-tab:first-child { padding-left: 0; }
+            .nav-tab i { display: none; }
             section h2 { margin-top: 48px; }
 
             .article-item,
@@ -1376,7 +1384,6 @@
                         <div class="stat" data-i18n="statHindex"><strong>h-index 11</strong></div>
                     </div>
                     <div class="collab">
-                        <p data-i18n="collabText">Open to research collaboration on demand response and flexibility, renewable integration and grid planning, and to developing optimization tools tailored to partners&rsquo; needs.</p>
                         <a class="btn btn-primary" href="mailto:francisco.martin@iit.comillas.edu"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="collabCta">Write to me</span></a>
                     </div>
                 </div>
@@ -1502,8 +1509,14 @@
         <button class="nav-tab active" type="button" role="tab" id="tab-research" aria-controls="research" aria-selected="true" data-section="research" data-hash="research">
             <i class="fas fa-flask" aria-hidden="true"></i> <span data-i18n="tabResearch">Research</span>
         </button>
+        <button class="nav-tab" type="button" role="tab" id="tab-publications" aria-controls="publications" aria-selected="false" tabindex="-1" data-section="publications" data-hash="publications">
+            <i class="fas fa-file-lines" aria-hidden="true"></i> <span data-i18n="tabPublications">Publications</span>
+        </button>
         <button class="nav-tab" type="button" role="tab" id="tab-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1" data-section="teaching" data-hash="teaching">
             <i class="fas fa-chalkboard-user" aria-hidden="true"></i> <span data-i18n="tabTeaching">Teaching</span>
+        </button>
+        <button class="nav-tab" type="button" role="tab" id="tab-tools" aria-controls="tools" aria-selected="false" tabindex="-1" data-section="tools" data-hash="tools">
+            <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> <span data-i18n="tabTools">Tools</span>
         </button>
         <button class="nav-tab" type="button" role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1" data-section="education" data-hash="cv">
             <i class="fas fa-book" aria-hidden="true"></i> <span data-i18n="tabCv">CV</span>
@@ -1587,6 +1600,108 @@
                     </div>
                 </div>
 
+                <h2 data-i18n="projectsHeading">Latest Research Projects</h2>
+                <p class="section-note" data-i18n="projectsNote">European and institutional project names are kept in their official language.</p>
+                <div class="article-list" id="research-projects-list">
+                    <div class="article-item">
+                        <div class="year">2025–2029</div>
+                        <div class="title">SOCIAREM: Solar Open Community Instruments for All Residents in Europe and the Mediterranean region</div>
+                        <div class="authors" data-i18n="projSociaremRole"><b>Principal investigator</b> · Horizon Europe Grant agreement ID: 101235482 | European Commission</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2025–2026</div>
+                        <div class="title">Deployment and implementation of PROFITFLEX demand aggregation systems</div>
+                        <div class="authors">PROFITFLEX SL</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2025</div>
+                        <div class="title">Distribution Investment Calculation Model</div>
+                        <div class="authors">Aelec | Jan 2025 – May 2025</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2024–2025</div>
+                        <div class="title">Technical-Economic Benefits of Distributed Storage and Demand Response</div>
+                        <div class="authors">Samso EDS S.L., UNEF, AEPIBAL, PIMEC, OCTOPUS</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2024</div>
+                        <div class="title">Electrification Analysis of Heavy Transport</div>
+                        <div class="authors">Iberdrola S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2023–2024</div>
+                        <div class="title">Artificial Intelligence for Hotel Energy Savings</div>
+                        <div class="authors">Substrate AI, S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2020–2024</div>
+                        <div class="title">REDREAM: Real consumer engagement through a new user-centric ecosystem for end-users' assets</div>
+                        <div class="authors">Horizon 2020 Grant agreement No. 957837 | European Commission</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2020–2023</div>
+                        <div class="title">FLEXENER: 100% Renewable, Flexible and Robust Energy System – Scenarios</div>
+                        <div class="authors">Iberdrola Generación España, S.A.U.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2020</div>
+                        <div class="title">Energy Infrastructure Development Framework for Madrid Nuevo Norte</div>
+                        <div class="authors">IDOM Consulting, Engineering and Architecture S.A.U.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2019–2023</div>
+                        <div class="title">Analysis of Spanish electricity system expansion and operation 2030-2050</div>
+                        <div class="authors">Iberdrola España S.A.U.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2019</div>
+                        <div class="title">Analysis of generation mix 2030 under different demand and generation management scenarios</div>
+                        <div class="authors" data-i18n="projMix2030Role"><b>Principal investigator</b> · Repsol S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2018</div>
+                        <div class="title">Analysis of nuclear plants lifetime extension in Spain</div>
+                        <div class="authors">Iberdrola S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2018</div>
+                        <div class="title">Future of the Spanish electricity sector</div>
+                        <div class="authors">Iberdrola S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2017–2018</div>
+                        <div class="title">Distributed energy efficiency system connected to cloud for homes with high renewable penetration</div>
+                        <div class="authors">Endesa Energía, S.A.U.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2017</div>
+                        <div class="title">Analysis of electricity sector technologies for the 2040 horizon</div>
+                        <div class="authors">Iberdrola S.A.</div>
+                    </div>
+                    <div class="article-item">
+                        <div class="year">2016–2017</div>
+                        <div class="title">Evaluation of energy scenarios with reduced distributed energy resources costs</div>
+                        <div class="authors">Gas Natural SDG, S.A.</div>
+                    </div>
+                </div>
+
+                <div class="list-toggle-wrap">
+                    <button id="projects-toggle-btn" class="btn" type="button" aria-expanded="false" aria-controls="research-projects-list">Mostrar todos los proyectos de investigación</button>
+                </div>
+
+                <aside class="collab-close" aria-labelledby="collab-heading">
+                    <h2 id="collab-heading" data-i18n="collabHeading">Work with us</h2>
+                    <p data-i18n="collabText">Open to research collaboration on demand response and flexibility, renewable integration and grid planning, and to developing optimization tools tailored to partners&rsquo; needs.</p>
+                    <p data-i18n="collabClose">Tell me the problem you&rsquo;re working on and where you see the overlap. I usually reply within a week.</p>
+                    <div class="collab-actions">
+                        <a class="btn btn-primary" href="mailto:francisco.martin@iit.comillas.edu"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="collabCta">Write to me</span></a>
+                        <span class="collab-address">francisco.martin@iit.comillas.edu</span>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Publications Section -->
+            <section id="publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
                 <h2 data-i18n="journalHeading">Latest Journal Articles</h2>
                 <p class="section-note" data-i18n="journalNote">Article titles are kept in their original publication language.</p>
                 <div class="article-list" id="journal-articles-list">
@@ -1763,95 +1878,6 @@
                     <button id="conference-toggle-btn" class="btn" type="button" aria-expanded="false" aria-controls="conference-list">Mostrar todas las ponencias y capítulos</button>
                 </div>
 
-                <h2 data-i18n="projectsHeading">Latest Research Projects</h2>
-                <p class="section-note" data-i18n="projectsNote">European and institutional project names are kept in their official language.</p>
-                <div class="article-list" id="research-projects-list">
-                    <div class="article-item">
-                        <div class="year">2025–2029</div>
-                        <div class="title">SOCIAREM: Solar Open Community Instruments for All Residents in Europe and the Mediterranean region</div>
-                        <div class="authors" data-i18n="projSociaremRole"><b>Principal investigator</b> · Horizon Europe Grant agreement ID: 101235482 | European Commission</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2025–2026</div>
-                        <div class="title">Deployment and implementation of PROFITFLEX demand aggregation systems</div>
-                        <div class="authors">PROFITFLEX SL</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2025</div>
-                        <div class="title">Distribution Investment Calculation Model</div>
-                        <div class="authors">Aelec | Jan 2025 – May 2025</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2024–2025</div>
-                        <div class="title">Technical-Economic Benefits of Distributed Storage and Demand Response</div>
-                        <div class="authors">Samso EDS S.L., UNEF, AEPIBAL, PIMEC, OCTOPUS</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2024</div>
-                        <div class="title">Electrification Analysis of Heavy Transport</div>
-                        <div class="authors">Iberdrola S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2023–2024</div>
-                        <div class="title">Artificial Intelligence for Hotel Energy Savings</div>
-                        <div class="authors">Substrate AI, S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2020–2024</div>
-                        <div class="title">REDREAM: Real consumer engagement through a new user-centric ecosystem for end-users' assets</div>
-                        <div class="authors">Horizon 2020 Grant agreement No. 957837 | European Commission</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2020–2023</div>
-                        <div class="title">FLEXENER: 100% Renewable, Flexible and Robust Energy System – Scenarios</div>
-                        <div class="authors">Iberdrola Generación España, S.A.U.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2020</div>
-                        <div class="title">Energy Infrastructure Development Framework for Madrid Nuevo Norte</div>
-                        <div class="authors">IDOM Consulting, Engineering and Architecture S.A.U.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2019–2023</div>
-                        <div class="title">Analysis of Spanish electricity system expansion and operation 2030-2050</div>
-                        <div class="authors">Iberdrola España S.A.U.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2019</div>
-                        <div class="title">Analysis of generation mix 2030 under different demand and generation management scenarios</div>
-                        <div class="authors" data-i18n="projMix2030Role"><b>Principal investigator</b> · Repsol S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2018</div>
-                        <div class="title">Analysis of nuclear plants lifetime extension in Spain</div>
-                        <div class="authors">Iberdrola S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2018</div>
-                        <div class="title">Future of the Spanish electricity sector</div>
-                        <div class="authors">Iberdrola S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2017–2018</div>
-                        <div class="title">Distributed energy efficiency system connected to cloud for homes with high renewable penetration</div>
-                        <div class="authors">Endesa Energía, S.A.U.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2017</div>
-                        <div class="title">Analysis of electricity sector technologies for the 2040 horizon</div>
-                        <div class="authors">Iberdrola S.A.</div>
-                    </div>
-                    <div class="article-item">
-                        <div class="year">2016–2017</div>
-                        <div class="title">Evaluation of energy scenarios with reduced distributed energy resources costs</div>
-                        <div class="authors">Gas Natural SDG, S.A.</div>
-                    </div>
-                </div>
-
-                <div class="list-toggle-wrap">
-                    <button id="projects-toggle-btn" class="btn" type="button" aria-expanded="false" aria-controls="research-projects-list">Mostrar todos los proyectos de investigación</button>
-                </div>
-
                 <h2 data-i18n="mediaHeading">In the media</h2>
                 <p class="section-note" data-i18n="mediaNote">Outreach articles, opinion pieces and interviews, in Spanish.</p>
                 <div class="article-list" id="media-list">
@@ -1899,15 +1925,6 @@
                 <div class="list-toggle-wrap">
                     <button id="media-toggle-btn" class="btn" type="button" aria-expanded="false" aria-controls="media-list">Mostrar todas las apariciones en medios</button>
                 </div>
-
-                <aside class="collab-close" aria-labelledby="collab-heading">
-                    <h2 id="collab-heading" data-i18n="collabHeading">Work with us</h2>
-                    <p data-i18n="collabClose">Tell me the problem you&rsquo;re working on and where you see the overlap. I usually reply within a week.</p>
-                    <div class="collab-actions">
-                        <a class="btn btn-primary" href="mailto:francisco.martin@iit.comillas.edu"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="collabCta">Write to me</span></a>
-                        <span class="collab-address">francisco.martin@iit.comillas.edu</span>
-                    </div>
-                </aside>
             </section>
 
             <!-- Teaching Section -->
@@ -2036,7 +2053,12 @@
                         </a>
                     </div>
                 </div>
-                <h2 data-i18n="otherResourcesHeading">Other useful resources</h2>
+            </section>
+
+            <!-- Tools Section -->
+            <section id="tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+                <h2 data-i18n="otherResourcesHeading">Tools and side projects</h2>
+                <p class="section-lead" data-i18n="toolsLead">Software I have built and share openly, outside my courses.</p>
                 <div class="teaching-grid">
                 <div class="teaching-card">
                     <h3><i class="fab fa-bluetooth-b" aria-hidden="true"></i> <span data-i18n="bleTitle">Bluetooth and IoT</span></h3>
@@ -2372,7 +2394,12 @@
                 s.hidden = !on;
             });
             placeIndicator();
-            if (focus) tab.focus();
+            // Bring the active tab into view when the bar is scrolled sideways
+            const left = tab.offsetLeft - navBar.scrollLeft;
+            if (left < 0 || left + tab.offsetWidth > navBar.clientWidth) {
+                navBar.scrollLeft = tab.offsetLeft - (navBar.clientWidth - tab.offsetWidth) / 2;
+            }
+            if (focus) tab.focus({ preventScroll: true });
 
             if (push && location.hash !== '#' + tab.dataset.hash) {
                 history.pushState(null, '', '#' + tab.dataset.hash);
@@ -2420,7 +2447,7 @@
         window.addEventListener('popstate', syncFromHash);
         window.addEventListener('hashchange', syncFromHash);
 
-        // Deep link (#research, #teaching, #cv): open that tab and land on it
+        // Deep link (#research, #publications, #teaching, #tools, #cv): open that tab and land on it
         const initialTab = tabFromHash();
         if (initialTab) {
             activateTab(initialTab);
@@ -2513,6 +2540,8 @@
                 phdStarting: 'Starting',
                 statThesis: '<strong>20+ TFGs supervised</strong>',
                 tabResearch: 'Research',
+                tabPublications: 'Publications',
+                tabTools: 'Tools',
                 tabTeaching: 'Teaching',
                 tabCv: 'CV',
                 tabsLabel: 'Sections',
@@ -2589,7 +2618,8 @@
                 tfgClassDesc: 'Comparative analysis of ML algorithms for classification.',
                 tfgVoiceSignTitle: 'Voice to Sign Language Robotic Hand',
                 tfgVoiceSignDesc: 'Robotic hand that converts voice commands into sign language gestures using speech recognition.',
-                otherResourcesHeading: 'Other useful resources',
+                otherResourcesHeading: 'Tools and side projects',
+                toolsLead: 'Software I have built and share openly, outside my courses.',
                 docToolSubtitle: 'Document Processing Tool',
                 docToolDesc: 'Tool for converting PDF documents to Markdown format using Docling, useful for document processing and analysis in educational and research contexts.',
                 studyTemplateTitle: 'Interactive topic-based study site',
@@ -2650,6 +2680,8 @@
                 phdStarting: 'Comenzando',
                 statThesis: '<strong>20+ TFG dirigidos</strong>',
                 tabResearch: 'Investigación',
+                tabPublications: 'Publicaciones',
+                tabTools: 'Herramientas',
                 tabTeaching: 'Docencia',
                 tabCv: 'CV',
                 tabsLabel: 'Secciones',
@@ -2726,7 +2758,8 @@
                 tfgClassDesc: 'Análisis comparativo de algoritmos de aprendizaje automático para clasificación.',
                 tfgVoiceSignTitle: 'Mano robótica de voz a lengua de signos',
                 tfgVoiceSignDesc: 'Mano robótica que convierte comandos de voz en gestos de lengua de signos mediante reconocimiento de voz.',
-                otherResourcesHeading: 'Otros recursos útiles',
+                otherResourcesHeading: 'Herramientas y desarrollos propios',
+                toolsLead: 'Software que he desarrollado y publico en abierto, al margen de las asignaturas.',
                 docToolSubtitle: 'Herramienta de procesado documental',
                 docToolDesc: 'Herramienta para convertir documentos PDF a Markdown con Docling, útil para procesado y análisis documental en contextos docentes e investigadores.',
                 studyTemplateTitle: 'Web interactiva de estudio por temas',
