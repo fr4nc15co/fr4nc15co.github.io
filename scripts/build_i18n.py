@@ -191,8 +191,22 @@ def build_sitemap():
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n', encoding='utf-8')
 
 
+def update_counts(src):
+    """Cifra de publicaciones de la cabecera = artículos en revista + ponencias y capítulos listados."""
+    total = 0
+    for list_id in ('journal-articles-list', 'conference-list'):
+        start = src.index(f'id="{list_id}"')
+        block = src[start:src.index('list-toggle-wrap', start)]
+        total += len(re.findall(r'<div class="article-item\b', block))
+    src, n = re.subn(r"(statPublications: '<strong>)\d+\+? (publications|publicaciones)",
+                     lambda m: f'{m.group(1)}{total} {m.group(2)}', src)
+    assert n == 2, 'statPublications no encontrado en I18N'
+    print(f'publicaciones listadas: {total}')
+    return src
+
+
 def main():
-    src = SOURCE.read_text(encoding='utf-8')
+    src = update_counts(SOURCE.read_text(encoding='utf-8'))
     dicts = parse_i18n(src)
     outputs = {lang: render(src, lang, dicts) for lang in PAGES}
     for lang, out in outputs.items():

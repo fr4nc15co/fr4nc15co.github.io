@@ -11,6 +11,8 @@ python3 scripts/build_i18n.py
 
 Título y descripción de cada idioma se definen en `PAGES` dentro del script.
 
+El script también recalcula la cifra de publicaciones de la cabecera contando los artículos en revista y las ponencias listadas.
+
 ## Licencia
 
 © 2026 Francisco Martín. Este trabajo está bajo licencia

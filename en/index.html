@@ -479,7 +479,7 @@
 
         .lang-btn:focus-visible { outline-offset: 1px; border-radius: 4px; }
 
-        .lang-btn .sr-only {
+        .sr-only {
             position: absolute;
             width: 1px; height: 1px;
             overflow: hidden;
@@ -1018,6 +1018,46 @@
 
         .list-toggle-wrap { margin-top: 16px; }
 
+        /* ---------- Publications: citations ---------- */
+        .cite-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            color: var(--muted);
+        }
+
+        .cite-actions .cite-label { margin-right: 4px; }
+
+        .cite-btn {
+            position: relative;
+            min-width: 3.25rem;
+            height: 26px;
+            padding: 0 9px;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--ink-2);
+            font: 500 0.8125rem var(--font-display);
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: color .15s ease-out, border-color .15s ease-out;
+        }
+
+        /* 44px tap height without growing the visible chip */
+        .cite-btn::before {
+            content: '';
+            position: absolute;
+            inset: 50% 0 auto;
+            height: 44px;
+            transform: translateY(-50%);
+        }
+
+        .cite-btn:hover { color: var(--ink); border-color: var(--muted); }
+        .cite-btn.is-done { color: var(--solar-ink); border-color: var(--solar); }
+
         /* ---------- Buttons ---------- */
         .btn {
             display: inline-flex;
@@ -1097,7 +1137,6 @@
         }
 
         .course-board { width: 100%; height: 128px; object-fit: contain; margin-bottom: 18px; }
-        .course-catalog { margin-top: 12px; color: var(--link); font-size: .95rem; }
         @media (min-width: 901px) {
             .teaching-grid.courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         }
@@ -1380,7 +1419,7 @@
                     <p class="title" data-i18n="headerTitle"><strong>Associate Professor</strong> · Institute for Research in Technology (IIT) · Universidad Pontificia Comillas, Madrid</p>
                     <p class="bio" data-i18n="headerBio">PhD in Engineering. Specialist in energy systems optimization, renewable integration, demand flexibility and demand response.</p>
                     <div class="stats">
-                        <div class="stat" data-i18n="statPublications"><strong>18+ publications</strong></div>
+                        <div class="stat" data-i18n="statPublications"><strong>23 publications</strong></div>
                         <div class="stat" data-i18n="statHindex"><strong>h-index 11</strong></div>
                     </div>
                     <div class="collab">
@@ -1925,6 +1964,7 @@
                 <div class="list-toggle-wrap">
                     <button id="media-toggle-btn" class="btn" type="button" aria-expanded="false" aria-controls="media-list">Mostrar todas las apariciones en medios</button>
                 </div>
+                <p class="sr-only" id="cite-live" aria-live="polite"></p>
             </section>
 
             <!-- Teaching Section -->
@@ -1939,7 +1979,6 @@
                     <a href="/microprocesadores/" class="btn">
                         <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
                     </a>
-                    <a class="course-catalog" href="/microprocesadores/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
                 </div>
                 <div class="teaching-card">
                     <img class="course-board" src="/dspic33/assets/img/placa-dspic33.svg" alt="" loading="lazy">
@@ -1949,7 +1988,6 @@
                     <a href="/dspic33/" class="btn">
                         <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
                     </a>
-                    <a class="course-catalog" href="/dspic33/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
                 </div>
                 <div class="teaching-card">
                     <img class="course-board" src="/sistemaselectronicos/assets/img/hat-imat.svg" alt="" loading="lazy">
@@ -1959,7 +1997,6 @@
                     <a href="/sistemaselectronicos/" class="btn">
                         <i class="fas fa-globe" aria-hidden="true"></i> <span data-i18n="visitPlatform">Visit Platform</span>
                     </a>
-                    <a class="course-catalog" href="/sistemaselectronicos/#/interactivos" data-i18n="catalogLink">Interactive catalog</a>
                 </div>
                 </div>
 
@@ -2531,7 +2568,7 @@
                 pageLang: 'en',
                 headerTitle: '<strong>Associate Professor</strong> · Institute for Research in Technology (IIT) · Universidad Pontificia Comillas, Madrid',
                 headerBio: 'PhD in Engineering. Specialist in energy systems optimization, renewable integration, demand flexibility and demand response.',
-                statPublications: '<strong>18+ publications</strong>',
+                statPublications: '<strong>23 publications</strong>',
                 statHindex: '<strong>h-index 11</strong>',
                 curveDemand: 'Electricity demand over a day',
                 curveSolar: 'Solar generation',
@@ -2542,6 +2579,11 @@
                 tabResearch: 'Research',
                 tabPublications: 'Publications',
                 tabTools: 'Tools',
+                citeLabel: 'Cite',
+                citeCopied: 'Copied',
+                citeFailed: 'Copy failed',
+                citeAria: 'Copy the {f} citation',
+                citeDone: '{f} citation copied to the clipboard',
                 tabTeaching: 'Teaching',
                 tabCv: 'CV',
                 tabsLabel: 'Sections',
@@ -2580,7 +2622,6 @@
                 collabClose: 'Tell me the problem you&rsquo;re working on and where you see the overlap. I usually reply within a week.',
                 teachingHeading: 'Courses · ICAI',
                 labHeading: 'Virtual lab and game',
-                catalogLink: 'Interactive catalog',
                 present: 'Present',
                 microTitle: 'Microprocesadores PIC32MX',
                 interactivePlatform: 'Interactive Educational Platform',
@@ -2671,7 +2712,7 @@
                 pageLang: 'es',
                 headerTitle: '<strong>Profesor Propio Adjunto</strong> · Instituto de Investigación Tecnológica (IIT) · Universidad Pontificia Comillas, Madrid',
                 headerBio: 'Doctor Ingeniero. Especialista en optimización de sistemas energéticos, integración renovable, flexibilidad y respuesta de la demanda (<span lang="en">demand response</span>).',
-                statPublications: '<strong>18+ publicaciones</strong>',
+                statPublications: '<strong>23 publicaciones</strong>',
                 statHindex: '<strong>h-index 11</strong>',
                 curveDemand: 'Demanda eléctrica a lo largo del día',
                 curveSolar: 'Generación solar',
@@ -2682,6 +2723,11 @@
                 tabResearch: 'Investigación',
                 tabPublications: 'Publicaciones',
                 tabTools: 'Herramientas',
+                citeLabel: 'Citar',
+                citeCopied: 'Copiada',
+                citeFailed: 'No se pudo copiar',
+                citeAria: 'Copiar la cita en formato {f}',
+                citeDone: 'Cita {f} copiada al portapapeles',
                 tabTeaching: 'Docencia',
                 tabCv: 'CV',
                 tabsLabel: 'Secciones',
@@ -2720,7 +2766,6 @@
                 collabClose: 'Cuéntame el problema en el que trabajas y dónde ves el punto en común. Suelo responder en menos de una semana.',
                 teachingHeading: 'Asignaturas · ICAI',
                 labHeading: 'Laboratorio virtual y juego',
-                catalogLink: 'Catálogo de interactivos',
                 present: 'Actualidad',
                 microTitle: 'Microprocesadores PIC32MX',
                 interactivePlatform: 'Plataforma educativa interactiva',
@@ -2853,6 +2898,161 @@
         expandableLists.forEach(setupExpandableList);
 
         applyLanguage(currentLang);
+
+        // --- Publicaciones: botones para copiar la cita (APA y BibTeX) en cada artículo ---
+        // La cita se construye con los datos de la propia lista: no hay que mantenerla aparte.
+        (() => {
+            const live = document.getElementById('cite-live');
+            if (!live) return;
+            const dict = I18N[currentLang];
+            const t = (key, vars = {}) => dict[key].replace(/\{(\w+)\}/g, (_, v) => vars[v]);
+            const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                'August', 'September', 'October', 'November', 'December'];
+            const grab = (re, str) => (str.match(re) || [])[1] || '';
+
+            const parseAuthors = (text) => {
+                const parts = text.split(/,\s*/).map(x => x.trim()).filter(Boolean);
+                const out = [];
+                for (let i = 0; i < parts.length; i += 2) out.push({ family: parts[i], given: parts[i + 1] || '' });
+                return out;
+            };
+
+            const parseItem = (item, type) => {
+                const q = (sel) => item.querySelector(sel);
+                const venue = q('.venue').textContent.trim();
+                const doiLink = q('.doi-link a');
+                const r = {
+                    item, type,
+                    title: q('.title').textContent.trim(),
+                    authors: parseAuthors(q('.authors:not(.venue)').textContent),
+                    year: q('.year').textContent.trim(),
+                    doi: doiLink ? doiLink.textContent.replace(/^DOI:\s*/, '').trim() : ''
+                };
+                if (type === 'journal') {
+                    r.kind = 'article';
+                    r.journal = venue.split(/,\s*(?:Vol\.|Nº|No\.|pp\.)/)[0].trim();
+                    r.volume = grab(/Vol\.\s*([\w-]+)/, venue);
+                    r.number = grab(/(?:No\.|Nº)\s*([\w-]+)/, venue);
+                    r.pages = grab(/pp\.\s*([\w–-]+)/, venue);
+                    r.month = grab(new RegExp('(' + MONTHS.join('|') + ')\\s+\\d{4}'), venue);
+                } else {
+                    // "Conference paper · Book title, Publisher, 2019 [· Series, pp. x–y, 2024]"
+                    const parts = venue.split(' · ');
+                    r.kind = /chapter/i.test(parts[0]) ? 'incollection' : 'inproceedings';
+                    if (parts.length > 2) {
+                        r.booktitle = parts[1];
+                        r.series = parts[2].split(',')[0].trim();
+                        r.pages = grab(/pp\.\s*([\w–-]+)/, parts[2]);
+                    } else {
+                        const segs = (parts[1] || '').split(', ');
+                        if (/^\d{4}$/.test(segs[segs.length - 1])) segs.pop();
+                        r.publisher = segs.length > 1 ? segs.pop() : '';
+                        r.booktitle = segs.join(', ');
+                    }
+                }
+                return r;
+            };
+
+            // APA 7 (texto plano: sin cursivas)
+            const apaName = (a) => `${a.family}, ${a.given.replace(/\.(?=\S)/g, '. ')}`;
+            const apaAuthors = (list) => {
+                const names = list.map(apaName);
+                return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ', & ' + names[names.length - 1];
+            };
+            const stop = (str) => /[.?!]$/.test(str) ? str : str + '.';
+            const dash = (str) => str.replace(/-/g, '–');
+            const toApa = (r) => {
+                let out = `${apaAuthors(r.authors)} (${r.year}). ${stop(r.title)} `;
+                if (r.kind === 'article') {
+                    out += r.journal;
+                    if (r.volume) out += `, ${r.volume}`;
+                    if (r.number) out += r.volume ? `(${r.number})` : `, (${r.number})`;
+                    if (r.pages) out += `, ${dash(r.pages)}`;
+                    out += '.';
+                } else {
+                    out += `In ${r.booktitle}`;
+                    if (r.pages) out += ` (pp. ${dash(r.pages)})`;
+                    out += '.';
+                    if (r.publisher || r.series) out += ` ${stop(r.publisher || r.series)}`;
+                }
+                if (r.doi) out += ` https://doi.org/${r.doi}`;
+                return out;
+            };
+
+            const ascii = (str) => str.normalize('NFD').replace(/[̀-ͯ]/g, '');
+            const bibKey = (r) => ascii(r.authors[0].family).split('-')[0].toLowerCase().replace(/[^a-z]/g, '') +
+                r.year + ((ascii(r.title).toLowerCase().match(/[a-z]{4,}/) || [''])[0]);
+            const tex = (str) => str.replace(/([&%$#_])/g, '\\$1');
+            const toBibtex = (r, key = bibKey(r)) => {
+                const fields = [
+                    ['author', r.authors.map(a => `${a.family}, ${a.given}`).join(' and ')],
+                    ['title', `{${r.title}}`],
+                    r.kind === 'article' ? ['journal', r.journal] : ['booktitle', r.booktitle],
+                    ['volume', r.volume], ['number', r.number],
+                    ['pages', r.pages && r.pages.replace(/[–-]+/g, '--')],
+                    ['publisher', r.publisher], ['series', r.series],
+                    ['year', r.year],
+                    ['month', r.month && r.month.slice(0, 3).toLowerCase()],
+                    ['doi', r.doi], ['url', r.doi && `https://doi.org/${r.doi}`]
+                ].filter(([, v]) => v);
+                // month va como macro de BibTeX; doi y url se copian tal cual (sin escapar "_")
+                const body = fields.map(([k, v]) => k === 'month' ? `  ${k} = ${v}`
+                    : `  ${k} = {${k === 'doi' || k === 'url' ? v : tex(v)}}`).join(',\n');
+                return `@${r.kind}{${key},\n${body}\n}`;
+            };
+
+            const copyText = async (text) => {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (e) {
+                    const area = document.createElement('textarea');
+                    area.value = text;
+                    area.setAttribute('readonly', '');
+                    area.style.cssText = 'position:fixed;top:0;opacity:0';
+                    document.body.appendChild(area);
+                    area.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (err) {}
+                    area.remove();
+                    return ok;
+                }
+            };
+
+            const addCiteButtons = (rec) => {
+                const row = document.createElement('div');
+                row.className = 'cite-actions';
+                const label = document.createElement('span');
+                label.className = 'cite-label';
+                label.textContent = dict.citeLabel;
+                row.appendChild(label);
+                [['APA', toApa], ['BibTeX', toBibtex]].forEach(([name, format]) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'cite-btn';
+                    btn.textContent = name;
+                    btn.setAttribute('aria-label', t('citeAria', { f: name }));
+                    btn.addEventListener('click', async () => {
+                        const ok = await copyText(format(rec));
+                        btn.textContent = ok ? dict.citeCopied : dict.citeFailed;
+                        btn.classList.toggle('is-done', ok);
+                        if (ok) live.textContent = t('citeDone', { f: name });
+                        gaEvent('copy_citation', { format: name, doi: rec.doi || rec.title.slice(0, 60) });
+                        clearTimeout(btn._reset);
+                        btn._reset = setTimeout(() => {
+                            btn.textContent = name;
+                            btn.classList.remove('is-done');
+                        }, 1800);
+                    });
+                    row.appendChild(btn);
+                });
+                rec.item.appendChild(row);
+            };
+
+            [['journal-articles-list', 'journal'], ['conference-list', 'conference']].forEach(([id, type]) => {
+                document.querySelectorAll(`#${id} .article-item`).forEach(item => addCiteButtons(parseItem(item, type)));
+            });
+        })();
     </script>
     <script>
         // Mapa "clic para cargar": no contacta con Google hasta que el usuario lo pide.

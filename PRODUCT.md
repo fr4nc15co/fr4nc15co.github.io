@@ -45,7 +45,7 @@ A single person who works in two worlds, both from first-hand work: energy syste
 ## Evidence on Hand
 
 - Journal articles with DOIs (17 in the structured data), conference papers and book chapters, research projects, supervised PhD students, TFG supervision, professional experience and certifications, all in `index.html`.
-- Headline stats shown on the page ("16+ publications", "h-index 11"); keep them consistent with the listed record and the linked profiles.
+- Headline stats shown on the page ("23 publicaciones", "h-index 11"). The publication count is computed by `scripts/build_i18n.py` from the journal and conference lists; the h-index is updated by hand.
 - Research profile links: ORCID `0000-0003-2968-7144`, Google Scholar, and others in the header.
 - No testimonials, student quotes, press coverage or endorsements exist; do not invent any.
 
