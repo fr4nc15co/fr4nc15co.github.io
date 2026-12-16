@@ -1,0 +1,39 @@
+.mpi-continuar {
+  display: block;
+  margin-bottom: 1.25rem;
+  padding: .8rem 1rem;
+  background: var(--bg-2);
+  border-left: 3px solid var(--acento);
+  color: var(--acento);
+  font-weight: 600;
+}
+.mpi-continuar small { display: block; color: var(--txt-2); font-weight: 400; }
+.mpi-tema .mpi-ampliar {
+  display: block;
+  margin: 1rem 0 .4rem auto;
+  padding: .45rem .8rem;
+  color: var(--acento);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  background: var(--bg-2);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+.mpi-tema .mpi-ampliar:hover { border-color: var(--acento); }
+html:has(.mpi-ampliado[open]) { overflow: hidden; }
+dialog.mpi-ampliado {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  margin: 0;
+  padding: 0 clamp(1rem, 4vw, 4rem) 2rem;
+  background: var(--bg);
+  color: var(--txt);
+  overscroll-behavior: contain;
+}
+.mpi-ampliado .mpi-ampliar { position: sticky; top: .75rem; z-index: 10; }
+.mpi-ampliado > .mpi-mount { max-width: 1440px; margin-inline: auto; }

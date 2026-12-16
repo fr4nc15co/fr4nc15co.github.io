@@ -44,6 +44,16 @@
     return texto.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
+  // Comparte los criterios del catálogo con la vista ampliada.
+  MPI.esInteractivo = function (nodo) {
+    const tipo = nodo.dataset.componente;
+    if (!MPI.componentes?.[tipo] || ['tarjeta-simulador', 'ejercicio-driver', 'codigo-tabs'].includes(tipo)) return null;
+    let cfg;
+    try { cfg = JSON.parse(nodo.dataset.config || '{}'); } catch { return null; }
+    if (tipo === 'fig-circuito' && !['kcl', 'kvl'].includes(cfg.fig)) return null;
+    return cfg;
+  };
+
   function obtenerEntradas(tema) {
     const contenido = MPI.contenidoTemas[tema.slug];
     if (!tema.disponible || !contenido) return [];
@@ -59,10 +69,8 @@
       }
       const posicion = indice++;
       const tipo = nodo.dataset.componente;
-      if (!MPI.componentes?.[tipo] || ['tarjeta-simulador', 'ejercicio-driver', 'codigo-tabs'].includes(tipo)) return;
-      let cfg;
-      try { cfg = JSON.parse(nodo.dataset.config || '{}'); } catch { return; }
-      if (tipo === 'fig-circuito' && !['kcl', 'kvl'].includes(cfg.fig)) return;
+      const cfg = MPI.esInteractivo(nodo);
+      if (!cfg) return;
       const base = nombres[tipo] || tipo.replace(/^sim-/, '').replace(/^fsm-/, 'FSM · ').replaceAll('-', ' ');
       const variante = cfg.titulo || cfg.registro || cfg.protocolo?.toUpperCase() || cfg.maquina || cfg.ejemplo || cfg.modo || cfg.fig?.toUpperCase();
       const titulo = nodo.dataset.titulo || [base.charAt(0).toUpperCase() + base.slice(1), variante].filter(Boolean).join(' · ');

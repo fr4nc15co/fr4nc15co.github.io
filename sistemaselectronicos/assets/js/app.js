@@ -166,7 +166,7 @@ MPI.config = {
   function enrutar() {
     var main = $('#mpi-main');
     var hash = location.hash || '#/';
-    var m = hash.match(/^#\/tema\/([^?]+)(?:\?interactivo=(\d+))?$/);
+    var m = hash.match(/^#\/tema\/([^?]+)(?:\?interactivo=(\d+)|\?continuar)?$/);
     var catalogo = hash === '#/interactivos';
     var acceso = document.querySelector('.mpi-sidebar .mpi-catalogo');
     if (catalogo) acceso.setAttribute('aria-current', 'page');
@@ -206,6 +206,7 @@ MPI.config = {
     main.scrollTop = 0;
     window.scrollTo(0, 0);
     activarToc(main);
+    MPI.prepararEstudio(main, m && decodeURIComponent(m[1]), hash.endsWith('?continuar'));
     if (m && m[2] !== undefined) {
       var destino = main.querySelectorAll('.mpi-tema .mpi-mount')[Number(m[2])];
       if (destino) {
