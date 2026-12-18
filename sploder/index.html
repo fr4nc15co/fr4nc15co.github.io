@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPLODER System · Planificación de recursos energéticos · Francisco Martín Martínez</title>
+<meta name="description" content="SPLODER System: herramienta de planificación de la generación, el almacenamiento, los recursos distribuidos y la respuesta de la demanda en el sistema eléctrico, para análisis regulatorio y decisiones estratégicas.">
+<link rel="canonical" href="https://fr4nc15co.github.io/sploder/">
+<meta name="author" content="Francisco Martín Martínez">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SPLODER System · Planificación de recursos energéticos">
+<meta property="og:description" content="Modelo de planificación de la generación, el almacenamiento, los recursos distribuidos y la respuesta de la demanda en el sistema eléctrico.">
+<meta property="og:url" content="https://fr4nc15co.github.io/sploder/">
+<meta property="og:locale" content="es_ES">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Tokens y tipografía de https://fr4nc15co.github.io/ */
+:root{
+  --paper:#111D29; --surface:#182838; --ink:#E4EAEE; --ink-2:#B4C1C9; --muted:#8797A2;
+  --rule:#2B3D4F; --link:#8EAEFF; --solar:#F2B632; --solar-ink:#F2B632; --teal:#4CC29A;
+  --font-display:'Barlow Semi Condensed','Barlow','Arial Narrow',sans-serif;
+  --font-text:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --step--1:.875rem; --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.75rem; --measure:68ch;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --paper:#F1F3F1; --surface:#FFFFFF; --ink:#14263A; --ink-2:#3E5060; --muted:#5A6972;
+  --rule:#CDD4D5; --link:#2451C7; --solar:#E0A00E; --solar-ink:#8A5F00; --teal:#1F8A70; color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--font-text);font-size:var(--step-0);line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.container{max-width:1040px;margin:0 auto;padding:0 24px}
+sub{font-size:.7em}
+::selection{background:color-mix(in srgb,var(--solar) 38%,transparent);color:var(--ink)}
+
+/* ---------- Cabecera ---------- */
+header{padding:28px 0 0}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px;font-family:var(--font-display);font-size:var(--step--1)}
+.crumb{color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--rule);border-radius:6px}
+.seg button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;border:0;background:transparent;color:var(--muted);height:28px;padding:0 10px;border-radius:4px;cursor:pointer;transition:color .15s,background-color .15s}
+.seg button:hover{color:var(--ink);background:var(--surface)}
+.seg button[aria-pressed="true"]{color:var(--ink);background:var(--rule)}
+.seg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,6.2vw,4.5rem);line-height:.92;white-space:nowrap;letter-spacing:-.02em;margin-bottom:10px}
+@media (max-width:480px){h1{white-space:normal}}
+.expansion{font:500 var(--step-0) var(--font-display);color:var(--muted);letter-spacing:.01em;margin-bottom:18px;max-width:none}
+.h1-sub{color:var(--solar-ink);font-weight:500}
+.tagline{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.3;color:var(--ink);max-width:30ch;margin-bottom:14px}
+.lead{color:var(--ink-2);max-width:var(--measure);margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px;align-items:end}
+.hero .tagline{margin-bottom:0}
+.hero .lead{margin-bottom:22px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:18px}}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.authors{font-family:var(--font-display);color:var(--ink-2)}
+.authors a{color:var(--ink);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:600 var(--step-0) var(--font-display);padding:10px 20px;border-radius:4px;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap;transition:background-color .15s ease-out}
+.btn:hover{background:var(--link)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Esquema del sistema: centralizado, red y distribuido flexible */
+.system{margin:44px 0 6px}
+.system svg{display:block;width:100%;height:auto;overflow:visible}
+.system .ground{stroke:var(--rule);stroke-width:1}
+.system .st,.system .pv,.system .te,.system .wire,.system .dem,.system .flx,.system .flow{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.system .st{stroke:var(--ink-2);stroke-width:1.5}
+.system .pv{stroke:var(--solar);stroke-width:1.5}
+.system .te{stroke:var(--teal);stroke-width:1.5}
+.system .wire{stroke:var(--rule);stroke-width:1.25}
+.system .flow{stroke-width:2.25;stroke-dasharray:2 16}
+.system .flow-in{stroke:var(--solar)}
+.system .flow-out{stroke:var(--teal);stroke-dashoffset:9}
+.system .dem{stroke:var(--ink);stroke-width:2}
+.system .flx{stroke:var(--solar);stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){
+ .system .rotor{animation:spin 7s linear infinite}
+ .system g g:nth-of-type(1) .rotor{animation-duration:9s}
+ .system .flow-in{animation:flow 1.6s linear infinite}
+ .system .flow-out{animation:flow 2.4s linear infinite reverse}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes flow{to{stroke-dashoffset:-18}}
+}
+.zones{display:grid;grid-template-columns:38fr 22fr 40fr;margin-top:12px;font:var(--step--1)/1.35 var(--font-display);color:var(--muted)}
+.zones div{display:flex;flex-direction:column;gap:2px;padding:10px 16px 0 0;border-top:2px solid var(--rule)}
+.zones div:first-child{border-top-color:var(--ink-2)}
+.zones div:nth-child(2){border-top-style:dashed}
+.zones div:last-child{border-top-color:var(--solar)}
+.zones b{font-weight:600;color:var(--ink);font-size:var(--step-0)}
+.curve-legend{display:flex;flex-wrap:wrap;gap:4px 22px;font:var(--step--1) var(--font-display);color:var(--muted);margin-top:16px}
+.curve-legend span{display:inline-flex;align-items:center;gap:8px}
+.curve-legend i{display:inline-block;width:18px;border-top:2px solid var(--ink)}
+.curve-legend .k-flex i{border-top:3px solid var(--solar)}
+.curve-legend .k-in i{border-top:2px dotted var(--solar)}
+.curve-legend .k-out i{border-top:2px dotted var(--teal)}
+@media (max-width:640px){.zones{grid-template-columns:1fr;gap:10px}.zones div{padding-top:8px}}
+
+nav.toc{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav.toc .container{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:12px;font:500 var(--step-0) var(--font-display)}
+section[id]{scroll-margin-top:72px}
+nav.toc a{color:var(--ink-2);text-decoration:none}
+nav.toc a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- Contenido ---------- */
+main{padding:8px 0 64px}
+section{padding-top:56px;scroll-margin-top:56px}
+h2{font-family:var(--font-display);font-weight:600;font-size:var(--step-2);line-height:1.15;margin-bottom:16px}
+h2::before{content:"";display:block;width:36px;height:3px;background:var(--solar);margin-bottom:12px}
+h3{font-family:var(--font-display);font-weight:600;font-size:var(--step-1);line-height:1.25;margin:0 0 6px}
+p{max-width:var(--measure);margin-bottom:12px;color:var(--ink-2)}
+strong{color:var(--ink);font-weight:600}
+ul,ol{max-width:var(--measure);margin:0 0 14px 1.3em;color:var(--ink-2)}
+li{margin-bottom:6px}
+li::marker{color:var(--solar)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px 22px}
+.card p{margin:0;font-size:1rem}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 40px}
+.split ol,.split ul{max-width:none;font-size:1rem}
+.signals-title{margin-top:26px}
+.signals{list-style:none;margin:10px 0 0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 40px}
+.signals li{margin:0;padding-top:12px;border-top:2px solid var(--solar);font-size:1rem}
+.signals strong{display:block;font-family:var(--font-display);font-size:var(--step-1);margin-bottom:4px}
+
+.weeks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.how{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 56px;align-items:start}
+.how-side .note{margin-top:0}
+@media (max-width:860px){.how{grid-template-columns:1fr}}
+.week{border:1px solid var(--rule);border-radius:4px;padding:10px 14px;font-family:var(--font-display)}
+.week b{display:block;font-weight:600;color:var(--ink)}
+.week span{color:var(--ink-2);font-size:var(--step--1)}
+
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 18px;margin:18px 0;max-width:var(--measure);color:var(--ink-2)}
+
+.audience{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 32px;list-style:none;margin:0;max-width:none}
+.audience li{padding:12px 0;border-bottom:1px solid var(--rule)}
+
+/* Proyectos y publicaciones */
+.list{list-style:none;margin:0;max-width:none}
+.list li{display:grid;grid-template-columns:9.5rem 1fr;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule);margin:0}
+.list li:first-child{border-top:1px solid var(--rule)}
+.list .when{font:500 var(--step--1) var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.list .what a{color:var(--ink);text-decoration:none;font-weight:600}
+.list .what a:hover{color:var(--link);text-decoration:underline}
+.list .meta{display:block;font-size:.95rem;color:var(--ink-2);margin-top:2px}
+.list .meta em{font-style:italic}
+.tag{display:inline-block;font:500 .72rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);border-radius:3px;padding:2px 8px;color:var(--muted);margin-right:8px;vertical-align:1px}
+.doi{font-family:var(--font-display);font-size:var(--step--1);margin-left:4px}
+
+/* Diagrama de entradas y salidas */
+.io{margin:8px 0 0}
+.io-head,.io-row{display:grid;grid-template-columns:1fr 64px 1fr;gap:0 0;align-items:stretch}
+.io-head{align-items:end;margin-bottom:10px}
+.io-title{font:600 var(--step-1) var(--font-display);color:var(--ink);padding:0 4px 8px;border-bottom:2px solid var(--ink)}
+.io-head .io-title:last-child{border-bottom-style:dashed}
+.io-row+.io-row{margin-top:12px}
+.io-cell{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px 20px}
+.io-out{border-style:dashed}
+.io h3{font:600 var(--step--1) var(--font-display);letter-spacing:.02em;color:var(--solar-ink);margin:0 0 8px}
+.io ul{margin:0 0 0 1.1em;max-width:none;font-size:.95rem;line-height:1.45}
+.io li{margin-bottom:5px}
+.io .tag{margin:0 0 0 4px;padding:0 6px;font-size:.66rem}
+.io-arrow{position:relative}
+.io-arrow::before{content:"";position:absolute;left:12px;right:16px;top:50%;border-top:2px solid var(--solar)}
+.io-arrow::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:10px solid var(--solar)}
+.io figcaption{margin-top:12px;font:var(--step--1) var(--font-display);color:var(--muted)}
+.io-banner{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px;margin:0 0 14px;padding:12px 16px;border:2px solid var(--solar);border-radius:4px;font-family:var(--font-display);text-align:center}
+.io-banner b{font-size:var(--step-1);color:var(--ink)}
+.io-banner span{color:var(--ink-2)}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;font:600 var(--step--1) var(--font-display);color:var(--link);list-style-position:inside}
+.gloss{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0;font-size:.95rem}
+.gloss dt{font:600 var(--step--1) var(--font-display);color:var(--ink)}
+.gloss dd{margin:0;color:var(--ink-2)}
+@media (max-width:640px){.gloss{grid-template-columns:1fr;gap:2px 0}.gloss dd{margin-bottom:10px}}
+@media (max-width:760px){
+ .io-head{display:none}
+ .io-row{grid-template-columns:1fr;gap:0}
+ .io-arrow{height:34px}
+ .io-arrow::before{left:50%;right:auto;top:6px;bottom:12px;border-top:0;border-left:2px solid var(--solar)}
+ .io-arrow::after{left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%);border:7px solid transparent;border-top:10px solid var(--solar);border-bottom:0}
+ .io-in h3::after{content:" · entradas";color:var(--muted);font-weight:500}
+ .io-out h3::after{content:" · salidas";color:var(--muted);font-weight:500}
+}
+.cta{margin-top:56px;padding:28px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.cta p{margin:0;color:var(--ink);font-size:var(--step-1);font-family:var(--font-display);max-width:46ch}
+
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font:var(--step--1) var(--font-display);color:var(--muted)}
+footer .container{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+@media (max-width:640px){.container{padding:0 16px}.list li{grid-template-columns:1fr}nav.toc{position:static}}
+@media print{details.more{display:block}details.more>summary{display:none}.seg,.btn,nav.toc,.cta{display:none}.system .dem{stroke:#000}:root{--paper:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--muted:#555;--rule:#ccc}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SPLODER System",
+ "alternateName":"Smart Planning and Operation of Distributed Energy Resources",
+ "url":"https://fr4nc15co.github.io/sploder/","applicationCategory":"Energy system planning model",
+ "description":"Modelo de optimización para planificar la generación, el almacenamiento, los recursos distribuidos y la respuesta de la demanda en el sistema eléctrico.",
+ "inLanguage":"es","sameAs":"https://www.iit.comillas.edu/ofertas_tecnologicas/3",
+ "author":{"@type":"Person","name":"Francisco Martín Martínez","url":"https://fr4nc15co.github.io/"},
+ "publisher":{"@type":"Organization","name":"Instituto de Investigación Tecnológica (IIT), Universidad Pontificia Comillas","url":"https://www.iit.comillas.edu/"}}
+</script>
+</head>
+<body>
+<header>
+ <div class="container">
+  <div class="controls">
+   <span class="crumb"><a href="/">← Francisco Martín Martínez</a> · <a href="/#research">Investigación</a></span>
+   <div class="seg" role="group" aria-label="Modo de color">
+    <button type="button" data-theme-set="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Oscuro</span></button>
+    <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="sr-only">Claro</span></button>
+   </div>
+  </div>
+
+  <div class="hero">
+  <div class="hero-title">
+  <h1>SPLODER <span class="h1-sub">System</span></h1>
+  <p class="expansion" lang="en">Smart Planning and Operation of Distributed Energy Resources</p>
+  <p class="tagline">Planifica el sistema eléctrico del futuro antes de invertir en él.</p>
+  </div>
+  <div class="hero-text">
+  <p class="lead"><strong>SPLODER System</strong> planifica los recursos de generación y almacenamiento del sistema eléctrico, tanto centralizados como distribuidos. Está pensado para el <strong>análisis regulatorio</strong> y para respaldar las <strong>decisiones estratégicas</strong> de las empresas eléctricas.</p>
+  <div class="byline">
+   <a class="btn" href="mailto:francisco.martin@iit.comillas.edu?subject=SPLODER%20System"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Escríbeme</a>
+   <span class="authors"><a href="https://www.iit.comillas.edu/ofertas_tecnologicas/3">Ficha en el IIT</a></span>
+  </div>
+  </div>
+  </div>
+
+  <figure class="system" aria-labelledby="system-caption">
+   <svg viewBox="0 0 1000 206" aria-hidden="true">
+    <line class="ground" x1="0" y1="196.5" x2="1000" y2="196.5"/>
+    <!-- centralizado -->
+    <path class="st" d="M43.8,196 L45.3,73 L46.7,73 L48.2,196"/><g transform="translate(46,70)"><g class="rotor"><path class="st" d="M0,0 C4.0,-12.0 3.2,-32.0 0,-40.0 C-2.0,-32.0 -2.8,-12.0 0,0" transform="rotate(0)"/><path class="st" d="M0,0 C4.0,-12.0 3.2,-32.0 0,-40.0 C-2.0,-32.0 -2.8,-12.0 0,0" transform="rotate(120)"/><path class="st" d="M0,0 C4.0,-12.0 3.2,-32.0 0,-40.0 C-2.0,-32.0 -2.8,-12.0 0,0" transform="rotate(240)"/></g><circle class="st" r="2.6"/></g><path class="st" d="M105.8,196 L107.3,101 L108.7,101 L110.2,196"/><g transform="translate(108,98)"><g class="rotor"><path class="st" d="M0,0 C3.0,-9.0 2.4,-24.0 0,-30.0 C-1.5,-24.0 -2.1,-9.0 0,0" transform="rotate(0)"/><path class="st" d="M0,0 C3.0,-9.0 2.4,-24.0 0,-30.0 C-1.5,-24.0 -2.1,-9.0 0,0" transform="rotate(120)"/><path class="st" d="M0,0 C3.0,-9.0 2.4,-24.0 0,-30.0 C-1.5,-24.0 -2.1,-9.0 0,0" transform="rotate(240)"/></g><circle class="st" r="2.6"/></g>
+    <circle class="pv" cx="205" cy="62" r="12"/><path class="pv" d="M224.0,62.0 L230.0,62.0"/><path class="pv" d="M218.4,75.4 L222.7,79.7"/><path class="pv" d="M205.0,81.0 L205.0,87.0"/><path class="pv" d="M191.6,75.4 L187.3,79.7"/><path class="pv" d="M186.0,62.0 L180.0,62.0"/><path class="pv" d="M191.6,48.6 L187.3,44.3"/><path class="pv" d="M205.0,43.0 L205.0,37.0"/><path class="pv" d="M218.4,48.6 L222.7,44.3"/>
+    <path class="pv" d="M148,178 L182,178 L188,160 L154,160 Z M151,169 L185,169 M165,178 L165,196"/><path class="pv" d="M190,178 L224,178 L230,160 L196,160 Z M193,169 L227,169 M207,178 L207,196"/><path class="pv" d="M232,178 L266,178 L272,160 L238,160 Z M235,169 L269,169 M249,178 L249,196"/>
+    <path class="te" d="M284,168 h54 v28 h-54 Z M297.5,168 v28 M311,168 v28 M324.5,168 v28"/>
+    <path class="st" d="M344,196 V150 H376 V196 M351,150 V114 H359 V150"/>
+    <!-- red -->
+    <path class="st" d="M426,196 L440,88 L454,196 M422,110 L458,110 M426,128 L454,128 M428.5,176 L449,148 M451.5,176 L431,148 M432,146 L446,122 M448,146 L434,122"/><path class="st" d="M546,196 L560,88 L574,196 M542,110 L578,110 M546,128 L574,128 M548.5,176 L569,148 M571.5,176 L551,148 M552,146 L566,122 M568,146 L554,122"/>
+    <path class="wire" d="M372,152 Q404,118 440,110 Q500,138 560,110 Q606,120 642,156"/><path class="wire" d="M376,170 Q406,136 440,128 Q500,156 560,128 Q604,138 640,172"/>
+    <path class="flow flow-in" d="M372,152 Q404,118 440,110 Q500,138 560,110 Q606,120 642,156"/><path class="flow flow-out" d="M376,170 Q406,136 440,128 Q500,156 560,128 Q604,138 640,172"/>
+    <!-- distribuido -->
+    <path class="st" d="M648,152 L695,112 L742,152 M656,145 V196 H734 V145 M668,196 V172 H682 V196"/><rect class="st" x="700" y="162" width="22" height="15"/>
+    <path class="pv" d="M659.8,142.0 L685.6,120.0 L681.1,114.7 L655.3,136.7 Z M668.4,134.7 L663.9,129.3 M677.0,127.3 L672.5,122.0"/>
+    <rect class="te" x="744" y="174" width="28" height="22" rx="2"/><circle class="te" cx="758" cy="185" r="6.5"/><path class="te" d="M753.4,180.4 L762.6,189.6 M762.6,180.4 L753.4,189.6"/>
+    <path class="st" d="M792,190 L797,177 Q801,168 811,167 L842,167 Q852,167 860,176 L872,178 Q878,179 878,186 V190 Z"/><circle class="st" cx="809" cy="190" r="6"/><circle class="st" cx="861" cy="190" r="6"/>
+    <path class="te" d="M888,196 V158 H900 V196 M891,164 H897 M894,176 Q884,186 878,184"/>
+    <path class="st" d="M915,196 V118 H985 V196"/><rect class="st" x="924" y="130" width="10" height="8"/><rect class="st" x="944" y="130" width="10" height="8"/><rect class="st" x="964" y="130" width="10" height="8"/><rect class="st" x="924" y="146" width="10" height="8"/><rect class="st" x="944" y="146" width="10" height="8"/><rect class="st" x="964" y="146" width="10" height="8"/><rect class="st" x="924" y="162" width="10" height="8"/><rect class="st" x="944" y="162" width="10" height="8"/><rect class="st" x="964" y="162" width="10" height="8"/><rect class="te" x="943" y="178" width="14" height="18"/>
+    <path class="pv" d="M921,118 L945,118 L949,108 L925,108 Z"/><path class="pv" d="M953,118 L977,118 L981,108 L957,108 Z"/>
+    <!-- flexibilidad -->
+    <line class="ground" x1="652" y1="94.5" x2="988" y2="94.5"/>
+    <path class="dem" d="M652.0,64.1 C656.7,66.2 670.7,73.5 680.0,76.6 C689.3,79.8 698.7,83.1 708.0,82.9 C717.3,82.6 726.7,80.5 736.0,75.0 C745.3,69.6 754.7,56.2 764.0,50.0 C773.3,43.8 782.7,40.4 792.0,37.5 C801.3,34.8 810.7,33.1 820.0,32.9 C829.3,32.6 838.7,34.5 848.0,36.0 C857.3,37.5 866.7,42.2 876.0,42.2 C885.3,42.2 894.7,39.4 904.0,36.0 C913.3,32.6 925.0,25.0 932.0,22.0 C939.0,18.8 941.3,16.2 946.0,17.2 C950.7,18.2 953.0,20.9 960.0,28.2 C967.0,35.5 983.3,55.5 988.0,61.0"/>
+    <path class="flx" d="M652.0,64.1 C656.7,66.2 670.7,73.5 680.0,76.6 C689.3,79.8 698.7,83.1 708.0,82.9 C717.3,82.6 726.7,80.5 736.0,75.0 C745.3,69.6 754.7,56.9 764.0,50.0 C773.3,43.2 782.7,38.6 792.0,34.5 C801.3,30.2 810.7,26.9 820.0,25.0 C829.3,23.2 838.7,22.2 848.0,23.5 C857.3,24.8 866.7,30.0 876.0,32.9 C885.3,35.8 894.7,40.1 904.0,40.8 C913.3,41.2 925.0,37.0 932.0,36.0 C939.0,35.0 941.3,33.9 946.0,34.5 C950.7,35.0 953.0,34.8 960.0,39.1 C967.0,43.5 983.3,57.4 988.0,61.0"/>
+   </svg>
+   <div class="zones">
+    <div><b>Centralizado</b><span>Eólica, solar, almacenamiento y centrales firmes</span></div>
+    <div><b>Red</b><span>Pérdidas de red</span></div>
+    <div><b>Distribuido y flexible</b><span>Autoconsumo, bomba de calor, vehículo eléctrico y demanda que se desplaza</span></div>
+   </div>
+   <figcaption class="curve-legend" id="system-caption">
+    <span class="k-demand"><i></i>Demanda</span>
+    <span class="k-flex"><i></i>Demanda desplazada con flexibilidad</span>
+    <span class="k-in"><i></i>Energía hacia el consumo</span>
+    <span class="k-out"><i></i>Excedentes distribuidos hacia la red</span>
+   </figcaption>
+  </figure>
+  <script>
+  // La curva flexible se separa de la demanda una sola vez, como en la portada.
+  (function(){
+    if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden')return;
+    var dem=document.querySelector('.system .dem'),flx=document.querySelector('.system .flx');if(!dem||!flx)return;
+    var N=/-?\d+(?:\.\d+)?/g,a=dem.getAttribute('d').match(N).map(Number),fin=flx.getAttribute('d'),b=fin.match(N).map(Number),parts=fin.split(N);
+    if(a.length!==b.length)return;
+    var build=function(t){var o=parts[0];for(var i=0;i<a.length;i++)o+=(a[i]+(b[i]-a[i])*t).toFixed(1)+parts[i+1];return o};
+    flx.setAttribute('d',build(0));var st=null,D=1200,W=500;
+    requestAnimationFrame(function f(now){if(st===null)st=now;var t=Math.min(Math.max((now-st-W)/D,0),1);
+      flx.setAttribute('d',t===1?fin:build(t===1?1:1-Math.pow(2,-10*t)));if(t<1)requestAnimationFrame(f)});
+  })();
+  </script>
+
+ </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+ <div class="container">
+  <a href="#valor">Qué ofrece</a>
+  <a href="#funcionamiento">Cómo funciona</a>
+  <a href="#datos">Entradas y salidas</a>
+  <a href="#escenarios">Escenarios</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#publicaciones">Publicaciones</a>
+ </div>
+</nav>
+
+<main class="container">
+
+<section id="valor">
+ <h2>Qué ofrece</h2>
+ <div class="cards">
+  <div class="card"><h3>Mix óptimo</h3><p>La combinación de tecnologías de menor coste que cubre la demanda de energía y garantiza la firmeza del suministro.</p></div>
+  <div class="card"><h3>Centralizado y distribuido</h3><p>Grandes centrales, almacenamiento, autoconsumo, vehículo eléctrico y respuesta de la demanda en un mismo análisis.</p></div>
+  <div class="card"><h3>Consumo en detalle</h3><p>Un modelo térmico de los edificios calcula la climatización según la temperatura exterior, el confort y la inercia térmica.</p></div>
+  <div class="card"><h3>Viabilidad económica</h3><p>Recuperación de costes por tecnología según las señales de precio del mercado, la firmeza y el apoyo a las renovables.</p></div>
+ </div>
+</section>
+
+<section id="funcionamiento">
+ <h2>Cómo funciona</h2>
+ <div class="how">
+ <div>
+ <p>A partir de los datos de entrada, SPLODER System plantea un problema de optimización que <strong>minimiza el coste de las nuevas inversiones</strong>, centralizadas y distribuidas, y el <strong>coste de operación</strong> de esas inversiones y de los recursos ya existentes.</p>
+ <p>Para ser computacionalmente eficiente, representa el año con <strong>semanas representativas de resolución horaria</strong>, cada una con el peso de las semanas que representa. En los estudios realizados hasta ahora, todos sobre el <strong>sistema eléctrico español</strong>, se han usado cuatro:</p>
+ <p>Una <strong>restricción explícita de firmeza</strong> obliga a cubrir las necesidades de garantía de suministro con coeficientes de contribución predeterminados para cada tecnología. La competitividad de una tecnología depende mucho de ese coeficiente, además de su CAPEX, OPEX, rendimiento o capacidad de almacenamiento.</p>
+ </div>
+ <div class="how-side">
+ <h3>Semanas representativas</h3>
+ <div class="weeks">
+  <div class="week"><b>Semana 1</b><span>Diciembre, enero y febrero</span></div>
+  <div class="week"><b>Semana 2</b><span>Marzo, abril, octubre y noviembre</span></div>
+  <div class="week"><b>Semana 3</b><span>Mayo, junio, julio y septiembre</span></div>
+  <div class="week"><b>Semana 4</b><span>Agosto</span></div>
+ </div>
+ <p class="note"><strong>Aplicable a otros países.</strong> Las semanas representativas, los perfiles de generación y demanda, el parque existente y los casos de estudio están calibrados para España. Para otro sistema eléctrico se adaptan a sus datos: clima, recurso renovable, demanda, tecnologías y regulación.</p>
+ </div>
+ </div>
+</section>
+
+<section id="datos">
+ <h2>Entradas y salidas</h2>
+ <figure class="io" aria-label="Principales entradas y salidas de SPLODER System">
+  <div class="io-banner"><b>SPLODER System</b><span>optimiza a mínimo coste la inversión y la operación del sistema</span></div>
+  <div class="io-head">
+   <div class="io-title">Principales entradas</div>
+   <div></div>
+   <div class="io-title">Principales salidas</div>
+  </div>
+   <div class="io-row">
+    <div class="io-cell io-in"><h3>Generación y almacenamiento</h3><ul>
+      <li>Perfiles eólicos y solares: hasta 5 por tecnología</li>
+      <li>Hidráulica de embalse y fluyente, bombeo y cogeneración</li>
+      <li>Interconexiones: perfiles de importación y exportación</li>
+    </ul>
+    <details class="more"><summary>Ver 5 más</summary><ul>
+      <li>Necesidades y activación de reserva secundaria a subir y a bajar</li>
+      <li>Por tecnología: capacidad existente, mínimo y máximo instalable, coeficiente de firmeza y rendimiento</li>
+      <li>Costes de inversión, O&amp;M fijo y variable, arranques, mínimo técnico y rampas</li>
+      <li>Emisiones de CO<sub>2</sub></li>
+      <li>Almacenamiento: horas de descarga y rendimiento; coste de hibernación de centrales</li>
+    </ul></details></div>
+    <div class="io-arrow" aria-hidden="true"></div>
+    <div class="io-cell io-out"><h3>Generación y almacenamiento</h3><ul>
+      <li>Inversión por tecnología: generación, almacenamiento y autoconsumo</li>
+      <li>Producción horaria por tecnología</li>
+      <li>Operación horaria de la reserva secundaria</li>
+    </ul>
+    <details class="more"><summary>Ver 4 más</summary><ul>
+      <li>Precio de la energía y de la reserva a subir y a bajar</li>
+      <li>Precio de la potencia firme</li>
+      <li>Ingresos adicionales a las renovables</li>
+      <li>Ingresos y recuperación de costes por tecnología</li>
+    </ul></details></div>
+   </div>
+   <div class="io-row">
+    <div class="io-cell io-in"><h3>Sistema</h3><ul>
+      <li>Pérdidas de red y coste de refuerzo</li>
+      <li>Precio del CO<sub>2</sub>, límite de emisiones y cuota renovable</li>
+      <li>Impuestos, peajes y recargos configurables</li>
+      <li>Semanas representativas y su peso, calibradas para cada país</li>
+    </ul></div>
+    <div class="io-arrow" aria-hidden="true"></div>
+    <div class="io-cell io-out"><h3>Sistema</h3><ul>
+      <li>Coste de inversión</li>
+      <li>Coste de O&amp;M, combustible y CO<sub>2</sub></li>
+      <li>Emisiones totales</li>
+    </ul>
+    <details class="more"><summary>Ver 2 más</summary><ul>
+      <li>Cumplimiento de la firmeza y de la cuota renovable</li>
+      <li>Energía vertida eólica y solar</li>
+    </ul></details></div>
+   </div>
+   <div class="io-row">
+    <div class="io-cell io-in"><h3>Demanda</h3><ul>
+      <li>Demanda por sector: residencial (zonas continental, mediterránea y norte), comercial e industrial</li>
+      <li>Climatización y agua caliente con modelo térmico: temperatura exterior y confort</li>
+      <li>Vehículo eléctrico: consumo y tipos de carga (base, punta e inteligente)</li>
+    </ul>
+    <details class="more"><summary>Ver 3 más</summary><ul>
+      <li>Electrolizadores para hidrógeno</li>
+      <li>Flexibilidad por uso (climatización, agua caliente y vehículo eléctrico): porcentaje fijo o coste para optimizarla</li>
+      <li>Recursos distribuidos instalados y su coste: fotovoltaica, bomba de calor y baterías</li>
+    </ul></details></div>
+    <div class="io-arrow" aria-hidden="true"></div>
+    <div class="io-cell io-out"><h3>Demanda</h3><ul>
+      <li>Inversión en recursos distribuidos y en flexibilidad</li>
+      <li>Perfil de demanda modificado por el vehículo eléctrico y la flexibilidad</li>
+      <li>Reserva secundaria aportada por la demanda</li>
+      <li>Consumo del almacenamiento</li>
+    </ul></div>
+   </div>
+ </figure>
+ <h3>Glosario</h3>
+ <dl class="gloss">
+  <dt>CO<sub>2</sub></dt><dd>Dióxido de carbono. El modelo puede imponer un precio o un límite a sus emisiones.</dd>
+  <dt>O&amp;M</dt><dd>Operación y mantenimiento. Costes fijos, que no dependen de la producción, y variables, que sí dependen de ella.</dd>
+  <dt>Firmeza</dt><dd>Potencia que una tecnología puede garantizar en los momentos de mayor necesidad del sistema. Se mide con su coeficiente de firmeza.</dd>
+  <dt>Reserva secundaria</dt><dd>Potencia que el sistema tiene disponible para subir o bajar la generación en pocos minutos y equilibrar la oferta y la demanda.</dd>
+ </dl>
+
+</section>
+
+<section id="escenarios">
+ <h2>Escenarios y señales de precio</h2>
+ <div class="split">
+  <div>
+   <h3>Restricciones de escenario</h3>
+   <ul>
+    <li><strong>Producción renovable mínima:</strong> porcentaje de la energía que debe venir de fuentes renovables.</li>
+    <li><strong>Límite de emisiones:</strong> máximo de emisiones de la generación eléctrica.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Diseño de tarifas</h3>
+   <ul>
+    <li>Recargo porcentual sobre el precio final para todas las tecnologías (por ejemplo, el 7 %).</li>
+    <li>Peajes de acceso en €/MWh para todas las tecnologías.</li>
+    <li>Impuestos específicos en €/MWh por tecnología, por ejemplo para la nuclear, el carbón y el gas.</li>
+   </ul>
+  </div>
+ </div>
+ <h3 class="signals-title">Tres señales de precio</h3>
+ <ul class="signals" role="list">
+  <li><strong>Precio de mercado</strong> que resulta del mix.</li>
+  <li><strong>Retribución por capacidad firme</strong> a las tecnologías necesarias solo por su aportación a la firmeza.</li>
+  <li><strong>Pago adicional a las renovables</strong> cuando hace falta para alcanzar el objetivo fijado.</li>
+ </ul>
+</section>
+
+<section id="proyectos">
+ <h2>Proyectos</h2>
+ <ul class="list" role="list">
+  <li><span class="when">Sep 2024 – Ene 2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/SAMSO_BATERIAS_DR_2024/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta">Samso EDS S.L., UNEF, AEPIBAL, PIMEC, Octopus</span></span></li>
+  <li><span class="when">Oct 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FLEXENER_IBD-GEN_ESCENARIOS/FLEXENER:_Nuevo_sistema_energ%c3%a9tico_100_renovable,_flexible_y_robusto_para_la_integraci%c3%b3n_de_nuevas_tecnolog%c3%adas_en_generaci%c3%b3n,_redes_y_demanda_%e2%80%93_Escenarios">FLEXENER: nuevo sistema energético 100 % renovable, flexible y robusto para la integración de nuevas tecnologías en generación, redes y demanda – Escenarios</a><span class="meta">Iberdrola Generación España, S.A.U.</span></span></li>
+  <li><span class="when">Sep 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/MODESC_RETOS/MODESC_%e2%80%93_Plataforma_de_modelos_innovadores_para_acelerar_la_descarbonizaci%c3%b3n_energ%c3%a9tica_de_la_econom%c3%ada">MODESC – Plataforma de modelos innovadores para acelerar la descarbonización energética de la economía</a><span class="meta">Ministerio de Ciencia e Innovación (MCIN), Agencia Estatal de Investigación (AEI)</span></span></li>
+  <li><span class="when">Ene 2019 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ANALISIS_H2030-50/An%c3%a1lisis_de_la_expansi%c3%b3n_y_explotaci%c3%b3n_del_sistema_el%c3%a9ctrico_espa%c3%b1ol_en_el_horizonte_2030-2050">Análisis de la expansión y explotación del sistema eléctrico español en el horizonte 2030-2050</a><span class="meta">Iberdrola España S.A.U.</span></span></li>
+  <li><span class="when">Sep – Oct 2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/Repsol_System/An%c3%a1lisis_del_mix_de_generaci%c3%b3n_2030_bajo_distintos_escenarios_de_gesti%c3%b3n_de_la_demanda_y_generaci%c3%b3n">Análisis del mix de generación 2030 bajo distintos escenarios de gestión de la demanda y generación</a><span class="meta">Repsol S.A.</span></span></li>
+  <li><span class="when">May – Dic 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_EXTENSION_VIDA_NUCLEARES/An%c3%a1lisis_de_la_extensi%c3%b3n_de_vida_%c3%batil_de_las_centrales_nucleares_en_Espa%c3%b1a_desde_la_perspectiva_de_sus_operadores">Análisis de la extensión de vida útil de las centrales nucleares en España desde la perspectiva de sus operadores</a><span class="meta">Iberdrola S.A.</span></span></li>
+  <li><span class="when">Abr – Sep 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FUTUROSECTOR-IBD/Futuro_del_sector_el%c3%a9ctrico_en_Espa%c3%b1a">Futuro del sector eléctrico en España</a><span class="meta">Iberdrola S.A.</span></span></li>
+  <li><span class="when">Feb – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ESCENARIOS/An%c3%a1lisis_de_tecnolog%c3%adas_para_el_sector_el%c3%a9ctrico_en_el_horizonte_2040">Análisis de tecnologías para el sector eléctrico en el horizonte 2040</a><span class="meta">Iberdrola S.A.</span></span></li>
+  <li><span class="when">Dic 2016 – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/ESCENARIOS_GAS_NATURAL/Evaluaci%c3%b3n_de_escenarios_energ%c3%a9ticos_en_un_contexto_de_reducci%c3%b3n_de_costes_de_los_recursos_energ%c3%a9ticos_distribuidos">Evaluación de escenarios energéticos en un contexto de reducción de costes de los recursos energéticos distribuidos</a><span class="meta">Gas Natural SDG, S.A.</span></span></li>
+ </ul>
+</section>
+
+<section id="publicaciones">
+ <h2>Publicaciones</h2>
+ <ul class="list" role="list">
+  <li><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/371/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda.">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta"><span class="tag">Informe</span>M. Martínez, F. Martín, A. Ramos, C. Mateo, T. Gómez, J.P. Chaves. Financiado por Samso EDS S.L., UNEF, AEPIBAL, PIMEC y Octopus. Ago 2025.</span></span></li>
+  <li><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2598/Demand%20response%20cost%20analysis%20and%20its%20effect%20on%20system%20planning">Demand response cost analysis and its effect on system planning</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 165, 110483. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2025.110483">DOI</a></span></span></li>
+  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/congreso/es/12504/Exploring%20a%202030%20nearly%20100%20renewable%20Spanish%20electricity%20system%20from%20a%20capacity-mix%20adequacy%20perspective">Exploring a 2030 nearly 100% renewable Spanish electricity system from a capacity-mix adequacy perspective</a><span class="meta"><span class="tag">Congreso</span>T. Freire-Barceló, F. Martín, M. Rivier. <em>MED POWER 2024</em>, Atenas. IET Conference Proceedings 2024(29). <a class="doi" href="https://doi.org/10.1049/icp.2024.4744">DOI</a></span></span></li>
+  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10256/The%20impact%20of%20demand-side%20flexibility%20on%20generation%20investment%20planning%20and%20operation%20of%20the%20future%20electric%20system">The impact of demand-side flexibility on generation investment planning and operation of the future electric system</a><span class="meta"><span class="tag">Tesis</span>T. Freire-Barceló. Universidad Pontificia Comillas, Madrid.</span></span></li>
+  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2300/System_planning_with_demand_assets_in_balancing_markets">System planning with demand assets in balancing markets</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 156. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2023.109747">DOI</a></span></span></li>
+  <li><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/306/Solar_and_wind_production_profiles_and_2030_disaggregated_electricity_demand_profiles_to_feed_the_SPLODER_generation_expansion_planning_model">Solar and wind production profiles and 2030 disaggregated electricity demand profiles to feed the SPLODER generation expansion planning model</a><span class="meta"><span class="tag">Informe</span>M. Rivier, F. Martín, T. Freire-Barceló. Proyecto FLEXENER, financiado por Siemens Gamesa Renewable Energy Innovation &amp; Technology S.L. Dic 2022.</span></span></li>
+  <li><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1953/Storage_and_demand_response_contribution_to_firm_capacity:_analysis_of_the_Spanish_electricity_system">Storage and demand response contribution to firm capacity: analysis of the Spanish electricity system</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín-Martínez, Á. Sánchez-Miralles, M. Rivier, T. Gómez San Román, S. Huclin, J.P. Chaves Ávila, A. Ramos. <em>Energy Reports</em> 8, 10546–10560. <a class="doi" href="https://doi.org/10.1016/j.egyr.2022.08.014">DOI</a></span></span></li>
+  <li><span class="when">2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1397/Rethinking_the_electricity_market_design:_remuneration_mechanisms_to_reach_high_RES_shares._Results_from_a_Spanish_case_study">Rethinking the electricity market design: remuneration mechanisms to reach high RES shares. Results from a Spanish case study</a><span class="meta"><span class="tag">Revista</span>T. Gerres, J.P. Chaves Ávila, F. Martín Martínez, M. Rivier Abbad, R. Cossent Arín, Á. Sánchez Miralles, T. Gómez San Román. <em>Energy Policy</em> 129, 1320–1330. <a class="doi" href="https://doi.org/10.1016/j.enpol.2019.03.034">DOI</a></span></span></li>
+  <li><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1196/Centralized_vs_distributed_generation._A_model_to_assess_the_relevance_of_some_thermal_and_electric_factors._Application_to_the_Spanish_case_study.">Centralized vs distributed generation. A model to assess the relevance of some thermal and electric factors. Application to the Spanish case study</a><span class="meta"><span class="tag">Revista</span>F. Martín-Martínez, A. Sánchez-Miralles, M. Rivier, C.F. Calvillo. <em>Energy</em> 134, 850–863. <a class="doi" href="https://doi.org/10.1016/j.energy.2017.06.055">DOI</a></span></span></li>
+  <li><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10137/Modeling_tools_for_planning_and_operation_of_DERS_and_their_impact_in_microgrids_and_centralized_resources">Modeling tools for planning and operation of DERs and their impact in microgrids and centralized sources</a><span class="meta"><span class="tag">Tesis</span>F. Martín Martínez. Universidad Pontificia Comillas, Madrid.</span></span></li>
+ </ul>
+
+ <div class="cta">
+  <p>¿Quieres evaluar un escenario con SPLODER System? Escríbeme.</p>
+  <a class="btn" href="mailto:francisco.martin@iit.comillas.edu?subject=SPLODER%20System"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Escríbeme</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <span><a href="/">Francisco Martín Martínez</a> · Instituto de Investigación Tecnológica (IIT) · Universidad Pontificia Comillas, ICAI</span>
+  <span>Calle del Rey Francisco, 4 · 28008 Madrid · <a href="mailto:francisco.martin@iit.comillas.edu">francisco.martin@iit.comillas.edu</a></span>
+  <span>Esta página está disponible solo en español.</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('[data-theme-set]');
+  function set(t){root.setAttribute('data-theme',t);btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===t))});try{localStorage.setItem('theme',t)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+  set(saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.themeSet)})});
+})();
+</script>
+</body>
+</html>
