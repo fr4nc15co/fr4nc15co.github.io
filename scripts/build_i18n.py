@@ -179,6 +179,7 @@ def build_sitemap():
                ('microprocesadores', '/microprocesadores/', False),
                ('sistemaselectronicos', '/sistemaselectronicos/', False),
                ('game_micros', '/game_micros/', False),
+               ('sploder', '/sploder/', False),
                ('privacidad.html', '/privacidad.html', False)]
     alternates = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + p["path"]}"/>' for l, p in PAGES.items()) + \
         f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + PAGES[DEFAULT_LANG]["path"]}"/>'
