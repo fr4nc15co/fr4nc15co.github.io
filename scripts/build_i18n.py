@@ -174,17 +174,23 @@ def lastmod(rel):
     return git('log', '-1', '--format=%cs', '--', target) or datetime.date.today().isoformat()
 
 
+# Página de SPLODER: versión española y versión inglesa enlazadas entre sí.
+SPLODER_ALT = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>'
+                      for l, p in (('es', '/sploder/'), ('en', '/sploder/en/'), ('x-default', '/sploder/')))
+
+
 def build_sitemap():
     entries = [('', PAGES['es']['path'], True), ('en/index.html', PAGES['en']['path'], True),
                ('microprocesadores', '/microprocesadores/', False),
                ('sistemaselectronicos', '/sistemaselectronicos/', False),
                ('game_micros', '/game_micros/', False),
-               ('sploder', '/sploder/', False),
+               ('sploder', '/sploder/', SPLODER_ALT),
+               ('sploder/en/index.html', '/sploder/en/', SPLODER_ALT),
                ('privacidad.html', '/privacidad.html', False)]
     alternates = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + p["path"]}"/>' for l, p in PAGES.items()) + \
         f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + PAGES[DEFAULT_LANG]["path"]}"/>'
     urls = ''.join(
-        f'  <url>\n    <loc>{SITE + path}</loc>\n    <lastmod>{lastmod(rel)}</lastmod>{alternates if alt else ""}\n  </url>\n'
+        f'  <url>\n    <loc>{SITE + path}</loc>\n    <lastmod>{lastmod(rel)}</lastmod>{alt if isinstance(alt, str) else alternates if alt else ""}\n  </url>\n'
         for rel, path, alt in entries)
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'

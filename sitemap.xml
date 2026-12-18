@@ -30,6 +30,16 @@
   <url>
     <loc>https://fr4nc15co.github.io/sploder/</loc>
     <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fr4nc15co.github.io/sploder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fr4nc15co.github.io/sploder/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr4nc15co.github.io/sploder/"/>
+  </url>
+  <url>
+    <loc>https://fr4nc15co.github.io/sploder/en/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fr4nc15co.github.io/sploder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fr4nc15co.github.io/sploder/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fr4nc15co.github.io/sploder/"/>
   </url>
   <url>
     <loc>https://fr4nc15co.github.io/privacidad.html</loc>

@@ -6,12 +6,16 @@
 <title>SPLODER System · Planificación de recursos energéticos · Francisco Martín Martínez</title>
 <meta name="description" content="SPLODER System: herramienta de planificación de la generación, el almacenamiento, los recursos distribuidos y la respuesta de la demanda en el sistema eléctrico, para análisis regulatorio y decisiones estratégicas.">
 <link rel="canonical" href="https://fr4nc15co.github.io/sploder/">
+<link rel="alternate" hreflang="es" href="https://fr4nc15co.github.io/sploder/">
+<link rel="alternate" hreflang="en" href="https://fr4nc15co.github.io/sploder/en/">
+<link rel="alternate" hreflang="x-default" href="https://fr4nc15co.github.io/sploder/">
 <meta name="author" content="Francisco Martín Martínez">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SPLODER System · Planificación de recursos energéticos">
 <meta property="og:description" content="Modelo de planificación de la generación, el almacenamiento, los recursos distribuidos y la respuesta de la demanda en el sistema eléctrico.">
 <meta property="og:url" content="https://fr4nc15co.github.io/sploder/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -49,6 +53,10 @@ header{padding:28px 0 0}
 .seg button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;border:0;background:transparent;color:var(--muted);height:28px;padding:0 10px;border-radius:4px;cursor:pointer;transition:color .15s,background-color .15s}
 .seg button:hover{color:var(--ink);background:var(--surface)}
 .seg button[aria-pressed="true"]{color:var(--ink);background:var(--rule)}
+.switches{display:flex;gap:8px;align-items:center}
+.seg a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;border-radius:4px;color:var(--muted);text-decoration:none;font:600 var(--step--1) var(--font-display);letter-spacing:.04em;transition:color .15s,background-color .15s}
+.seg a:hover{color:var(--ink);background:var(--surface)}
+.seg a[aria-current="page"]{color:var(--ink);background:var(--rule)}
 .seg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -181,6 +189,53 @@ li::marker{color:var(--solar)}
 .io-banner span{color:var(--ink-2)}
 details.more{margin-top:8px}
 details.more summary{cursor:pointer;font:600 var(--step--1) var(--font-display);color:var(--link);list-style-position:inside}
+.count{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:.3em}
+/* Proyectos y publicaciones: SPLODER en el centro, proyectos a la izquierda y publicaciones a la derecha */
+.hub,.hub-hint,.hub-detail{display:none}
+.hub-ready .hub{display:grid}
+.hub-ready .hub-hint,.hub-ready .hub-detail{display:block}
+.hub-ready .hub-source{display:none}
+.hub{grid-template-columns:minmax(0,1fr) minmax(150px,190px) minmax(0,1fr);grid-template-areas:"l c r";align-items:center;margin-top:8px}
+.hub-head{padding-bottom:12px}
+.hub-head h3{margin:0}
+.hub-side-l{grid-area:l;text-align:right}
+.hub-side-r{grid-area:r}
+.hub-side-l .hub-head{padding-right:28px}
+.hub-side-r .hub-head{padding-left:28px}
+.hub-col{position:relative;display:flex;flex-direction:column;gap:6px}
+.hub-l{align-items:flex-end;padding-right:28px}
+.hub-r{align-items:flex-start;padding-left:28px}
+.hub-col::after{content:"";position:absolute;top:21px;bottom:21px;border-left:1px solid var(--rule)}
+.hub-l::after{right:0}
+.hub-r::after{left:0;border-left-style:dashed}
+.hub-node{position:relative;display:flex;flex-direction:column;justify-content:center;max-width:100%;min-height:42px;padding:4px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink-2);font:var(--step--1)/1.25 var(--font-display);cursor:pointer;transition:border-color .15s ease-out,color .15s ease-out}
+.hub-l .hub-node{align-items:flex-end;text-align:right}
+.hub-r .hub-node{align-items:flex-start;text-align:left;border-style:dashed}
+.hub-node::after{content:"";position:absolute;top:50%;width:28px;border-top:1px solid var(--rule)}
+.hub-l .hub-node::after{left:100%}
+.hub-r .hub-node::after{right:100%;border-top-style:dashed}
+.hub-when{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.hub-name{font-weight:600}
+.hub-for{color:var(--ink-2)}
+.hub-node:hover{color:var(--ink);border-color:var(--ink-2)}
+.hub-node[aria-pressed="true"]{color:var(--ink);border:1px solid var(--solar);box-shadow:inset 0 0 0 1px var(--solar)}
+.hub-node[aria-pressed="true"]::after{border-top:2px solid var(--solar);margin-top:-1px}
+.hub-core{grid-area:c;align-self:stretch;display:flex;align-items:center;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.hub-center{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border:2px solid var(--solar);border-radius:4px;background:var(--paper);font-family:var(--font-display);text-align:center}
+.hub-center b{font-size:var(--step-1);line-height:1.1;color:var(--ink)}
+.hub-center span{font-size:var(--step--1);color:var(--ink-2)}
+.hub-hint{font:var(--step--1) var(--font-display);color:var(--muted)}
+.hub-detail{margin-top:24px}
+@media (max-width:760px){
+ .hub{grid-template-columns:1fr;grid-template-areas:"c" "l" "r"}
+ .hub-core{background:none}
+ .hub-side-l{text-align:left}
+ .hub-side .hub-head{padding:20px 0 8px}
+ .hub-l,.hub-r{align-items:stretch;padding:0}
+ .hub-col::after,.hub-node::after{display:none}
+ .hub-l .hub-node{align-items:flex-start;text-align:left}
+ .hub-detail{margin:2px 0 6px}
+}
 .gloss{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0;font-size:.95rem}
 .gloss dt{font:600 var(--step--1) var(--font-display);color:var(--ink)}
 .gloss dd{margin:0;color:var(--ink-2)}
@@ -202,7 +257,7 @@ footer .container{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space
 footer a{color:var(--muted)}
 
 @media (max-width:640px){.container{padding:0 16px}.list li{grid-template-columns:1fr}nav.toc{position:static}}
-@media print{details.more{display:block}details.more>summary{display:none}.seg,.btn,nav.toc,.cta{display:none}.system .dem{stroke:#000}:root{--paper:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--muted:#555;--rule:#ccc}}
+@media print{.hub,.hub-hint,.hub-detail{display:none!important}.hub-source{display:block!important}details.more{display:block}details.more>summary{display:none}.seg,.btn,nav.toc,.cta{display:none}.system .dem{stroke:#000}:root{--paper:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--muted:#555;--rule:#ccc}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"SPLODER System",
@@ -219,9 +274,15 @@ footer a{color:var(--muted)}
  <div class="container">
   <div class="controls">
    <span class="crumb"><a href="/">← Francisco Martín Martínez</a> · <a href="/#research">Investigación</a></span>
+   <div class="switches">
+   <div class="seg lang" role="group" aria-label="Idioma">
+    <a href="/sploder/" hreflang="es" lang="es" aria-current="page">ES</a>
+    <a href="/sploder/en/" hreflang="en" lang="en">EN</a>
+   </div>
    <div class="seg" role="group" aria-label="Modo de color">
     <button type="button" data-theme-set="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Oscuro</span></button>
     <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="sr-only">Claro</span></button>
+   </div>
    </div>
   </div>
 
@@ -301,8 +362,7 @@ footer a{color:var(--muted)}
   <a href="#funcionamiento">Cómo funciona</a>
   <a href="#datos">Entradas y salidas</a>
   <a href="#escenarios">Escenarios</a>
-  <a href="#proyectos">Proyectos</a>
-  <a href="#publicaciones">Publicaciones</a>
+  <a href="#proyectos">Proyectos y publicaciones</a>
  </div>
 </nav>
 
@@ -450,34 +510,74 @@ footer a{color:var(--muted)}
 </section>
 
 <section id="proyectos">
- <h2>Proyectos</h2>
+ <h2>Proyectos y publicaciones</h2>
+ <p class="hub-hint">Pulsa un proyecto o una publicación para ver sus datos; vuelve a pulsarlo para cerrarlos.</p>
+ <div class="hub" role="group" aria-label="Proyectos y publicaciones de SPLODER System">
+  <div class="hub-side hub-side-l">
+  <div class="hub-head"><h3>Proyectos <span class="count">10</span></h3></div>
+  <div class="hub-col hub-l">
+  <button type="button" class="hub-node" data-item="pr10" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2025 · <span class="hub-for">Aelec</span></span><span class="hub-name">Inversiones en distribución</span></button>
+  <button type="button" class="hub-node" data-item="pr1" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2024–25 · <span class="hub-for">Samso, UNEF, AEPIBAL, PIMEC, Octopus</span></span><span class="hub-name">Almacenamiento distribuido y demanda</span></button>
+  <button type="button" class="hub-node" data-item="pr2" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2020–23 · <span class="hub-for">Iberdrola</span></span><span class="hub-name">FLEXENER · escenarios</span></button>
+  <button type="button" class="hub-node" data-item="pr3" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2020–23 · <span class="hub-for">MCIN / AEI</span></span><span class="hub-name">MODESC · descarbonización</span></button>
+  <button type="button" class="hub-node" data-item="pr4" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2019–23 · <span class="hub-for">Iberdrola</span></span><span class="hub-name">Sistema eléctrico 2030-2050</span></button>
+  <button type="button" class="hub-node" data-item="pr5" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2019 · <span class="hub-for">Repsol</span></span><span class="hub-name">Mix de generación 2030</span></button>
+  <button type="button" class="hub-node" data-item="pr6" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2018 · <span class="hub-for">Iberdrola</span></span><span class="hub-name">Vida útil de las nucleares</span></button>
+  <button type="button" class="hub-node" data-item="pr7" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2018 · <span class="hub-for">Iberdrola</span></span><span class="hub-name">Futuro del sector eléctrico</span></button>
+  <button type="button" class="hub-node" data-item="pr8" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2017 · <span class="hub-for">Iberdrola</span></span><span class="hub-name">Tecnologías en el horizonte 2040</span></button>
+  <button type="button" class="hub-node" data-item="pr9" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2016–17 · <span class="hub-for">Gas Natural</span></span><span class="hub-name">Escenarios de recursos distribuidos</span></button>
+  </div>
+  </div>
+  <div class="hub-core"><div class="hub-center"><b>SPLODER System</b><span>10 proyectos · 12 publicaciones</span></div></div>
+  <div class="hub-side hub-side-r">
+  <div class="hub-head"><h3>Publicaciones <span class="count">12</span></h3></div>
+  <div class="hub-col hub-r">
+  <button type="button" class="hub-node" data-item="pu1" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2026</span><span class="hub-name">Valor del almacenamiento y la demanda</span></button>
+  <button type="button" class="hub-node" data-item="pu12" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2025</span><span class="hub-name">Informe: inversiones en distribución</span></button>
+  <button type="button" class="hub-node" data-item="pu2" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2025</span><span class="hub-name">Informe: almacenamiento y demanda</span></button>
+  <button type="button" class="hub-node" data-item="pu3" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2025</span><span class="hub-name">Coste de la respuesta de la demanda</span></button>
+  <button type="button" class="hub-node" data-item="pu4" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2024</span><span class="hub-name">Sistema 2030 casi 100 % renovable</span></button>
+  <button type="button" class="hub-node" data-item="pu5" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2024</span><span class="hub-name">Tesis: flexibilidad de la demanda</span></button>
+  <button type="button" class="hub-node" data-item="pu6" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2024</span><span class="hub-name">Demanda en mercados de balance</span></button>
+  <button type="button" class="hub-node" data-item="pu7" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2022</span><span class="hub-name">Perfiles solares, eólicos y de demanda</span></button>
+  <button type="button" class="hub-node" data-item="pu8" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2022</span><span class="hub-name">Almacenamiento y demanda en la firmeza</span></button>
+  <button type="button" class="hub-node" data-item="pu9" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2019</span><span class="hub-name">Diseño del mercado eléctrico</span></button>
+  <button type="button" class="hub-node" data-item="pu10" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2017</span><span class="hub-name">Generación centralizada y distribuida</span></button>
+  <button type="button" class="hub-node" data-item="pu11" aria-pressed="false" aria-controls="hub-detail"><span class="hub-when">2017</span><span class="hub-name">Tesis: modelos de recursos distribuidos</span></button>
+  </div>
+  </div>
+ </div>
+ <div class="hub-detail" id="hub-detail" aria-live="polite"></div>
+ <div class="hub-source">
+ <h3>Proyectos <span class="count">10</span></h3>
  <ul class="list" role="list">
-  <li><span class="when">Sep 2024 – Ene 2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/SAMSO_BATERIAS_DR_2024/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta">Samso EDS S.L., UNEF, AEPIBAL, PIMEC, Octopus</span></span></li>
-  <li><span class="when">Oct 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FLEXENER_IBD-GEN_ESCENARIOS/FLEXENER:_Nuevo_sistema_energ%c3%a9tico_100_renovable,_flexible_y_robusto_para_la_integraci%c3%b3n_de_nuevas_tecnolog%c3%adas_en_generaci%c3%b3n,_redes_y_demanda_%e2%80%93_Escenarios">FLEXENER: nuevo sistema energético 100 % renovable, flexible y robusto para la integración de nuevas tecnologías en generación, redes y demanda – Escenarios</a><span class="meta">Iberdrola Generación España, S.A.U.</span></span></li>
-  <li><span class="when">Sep 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/MODESC_RETOS/MODESC_%e2%80%93_Plataforma_de_modelos_innovadores_para_acelerar_la_descarbonizaci%c3%b3n_energ%c3%a9tica_de_la_econom%c3%ada">MODESC – Plataforma de modelos innovadores para acelerar la descarbonización energética de la economía</a><span class="meta">Ministerio de Ciencia e Innovación (MCIN), Agencia Estatal de Investigación (AEI)</span></span></li>
-  <li><span class="when">Ene 2019 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ANALISIS_H2030-50/An%c3%a1lisis_de_la_expansi%c3%b3n_y_explotaci%c3%b3n_del_sistema_el%c3%a9ctrico_espa%c3%b1ol_en_el_horizonte_2030-2050">Análisis de la expansión y explotación del sistema eléctrico español en el horizonte 2030-2050</a><span class="meta">Iberdrola España S.A.U.</span></span></li>
-  <li><span class="when">Sep – Oct 2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/Repsol_System/An%c3%a1lisis_del_mix_de_generaci%c3%b3n_2030_bajo_distintos_escenarios_de_gesti%c3%b3n_de_la_demanda_y_generaci%c3%b3n">Análisis del mix de generación 2030 bajo distintos escenarios de gestión de la demanda y generación</a><span class="meta">Repsol S.A.</span></span></li>
-  <li><span class="when">May – Dic 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_EXTENSION_VIDA_NUCLEARES/An%c3%a1lisis_de_la_extensi%c3%b3n_de_vida_%c3%batil_de_las_centrales_nucleares_en_Espa%c3%b1a_desde_la_perspectiva_de_sus_operadores">Análisis de la extensión de vida útil de las centrales nucleares en España desde la perspectiva de sus operadores</a><span class="meta">Iberdrola S.A.</span></span></li>
-  <li><span class="when">Abr – Sep 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FUTUROSECTOR-IBD/Futuro_del_sector_el%c3%a9ctrico_en_Espa%c3%b1a">Futuro del sector eléctrico en España</a><span class="meta">Iberdrola S.A.</span></span></li>
-  <li><span class="when">Feb – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ESCENARIOS/An%c3%a1lisis_de_tecnolog%c3%adas_para_el_sector_el%c3%a9ctrico_en_el_horizonte_2040">Análisis de tecnologías para el sector eléctrico en el horizonte 2040</a><span class="meta">Iberdrola S.A.</span></span></li>
-  <li><span class="when">Dic 2016 – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/ESCENARIOS_GAS_NATURAL/Evaluaci%c3%b3n_de_escenarios_energ%c3%a9ticos_en_un_contexto_de_reducci%c3%b3n_de_costes_de_los_recursos_energ%c3%a9ticos_distribuidos">Evaluación de escenarios energéticos en un contexto de reducción de costes de los recursos energéticos distribuidos</a><span class="meta">Gas Natural SDG, S.A.</span></span></li>
+  <li id="pr10"><span class="when">Ene – May 2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/Aelec_2025_Modelo_Inversiones/modelo-de-calculo-de-inversiones-en-distribucion">Modelo de cálculo de inversiones en distribución</a><span class="meta">Para: Aelec</span></span></li>
+  <li id="pr1"><span class="when">Sep 2024 – Ene 2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/SAMSO_BATERIAS_DR_2024/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta">Para: Samso EDS S.L., UNEF, AEPIBAL, PIMEC, Octopus</span></span></li>
+  <li id="pr2"><span class="when">Oct 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FLEXENER_IBD-GEN_ESCENARIOS/FLEXENER:_Nuevo_sistema_energ%c3%a9tico_100_renovable,_flexible_y_robusto_para_la_integraci%c3%b3n_de_nuevas_tecnolog%c3%adas_en_generaci%c3%b3n,_redes_y_demanda_%e2%80%93_Escenarios">FLEXENER: nuevo sistema energético 100 % renovable, flexible y robusto para la integración de nuevas tecnologías en generación, redes y demanda – Escenarios</a><span class="meta">Para: Iberdrola Generación España, S.A.U.</span></span></li>
+  <li id="pr3"><span class="when">Sep 2020 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/MODESC_RETOS/MODESC_%e2%80%93_Plataforma_de_modelos_innovadores_para_acelerar_la_descarbonizaci%c3%b3n_energ%c3%a9tica_de_la_econom%c3%ada">MODESC – Plataforma de modelos innovadores para acelerar la descarbonización energética de la economía</a><span class="meta">Para: Ministerio de Ciencia e Innovación (MCIN), Agencia Estatal de Investigación (AEI)</span></span></li>
+  <li id="pr4"><span class="when">Ene 2019 – Dic 2023</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ANALISIS_H2030-50/An%c3%a1lisis_de_la_expansi%c3%b3n_y_explotaci%c3%b3n_del_sistema_el%c3%a9ctrico_espa%c3%b1ol_en_el_horizonte_2030-2050">Análisis de la expansión y explotación del sistema eléctrico español en el horizonte 2030-2050</a><span class="meta">Para: Iberdrola España S.A.U.</span></span></li>
+  <li id="pr5"><span class="when">Sep – Oct 2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/Repsol_System/An%c3%a1lisis_del_mix_de_generaci%c3%b3n_2030_bajo_distintos_escenarios_de_gesti%c3%b3n_de_la_demanda_y_generaci%c3%b3n">Análisis del mix de generación 2030 bajo distintos escenarios de gestión de la demanda y generación</a><span class="meta">Para: Repsol S.A.</span></span></li>
+  <li id="pr6"><span class="when">May – Dic 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_EXTENSION_VIDA_NUCLEARES/An%c3%a1lisis_de_la_extensi%c3%b3n_de_vida_%c3%batil_de_las_centrales_nucleares_en_Espa%c3%b1a_desde_la_perspectiva_de_sus_operadores">Análisis de la extensión de vida útil de las centrales nucleares en España desde la perspectiva de sus operadores</a><span class="meta">Para: Iberdrola S.A.</span></span></li>
+  <li id="pr7"><span class="when">Abr – Sep 2018</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/FUTUROSECTOR-IBD/Futuro_del_sector_el%c3%a9ctrico_en_Espa%c3%b1a">Futuro del sector eléctrico en España</a><span class="meta">Para: Iberdrola S.A.</span></span></li>
+  <li id="pr8"><span class="when">Feb – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/IBD_ESCENARIOS/An%c3%a1lisis_de_tecnolog%c3%adas_para_el_sector_el%c3%a9ctrico_en_el_horizonte_2040">Análisis de tecnologías para el sector eléctrico en el horizonte 2040</a><span class="meta">Para: Iberdrola S.A.</span></span></li>
+  <li id="pr9"><span class="when">Dic 2016 – Dic 2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/proyecto/es/ESCENARIOS_GAS_NATURAL/Evaluaci%c3%b3n_de_escenarios_energ%c3%a9ticos_en_un_contexto_de_reducci%c3%b3n_de_costes_de_los_recursos_energ%c3%a9ticos_distribuidos">Evaluación de escenarios energéticos en un contexto de reducción de costes de los recursos energéticos distribuidos</a><span class="meta">Para: Gas Natural SDG, S.A.</span></span></li>
  </ul>
-</section>
-
-<section id="publicaciones">
- <h2>Publicaciones</h2>
+ <h3 class="signals-title">Publicaciones <span class="count">12</span></h3>
  <ul class="list" role="list">
-  <li><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/371/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda.">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta"><span class="tag">Informe</span>M. Martínez, F. Martín, A. Ramos, C. Mateo, T. Gómez, J.P. Chaves. Financiado por Samso EDS S.L., UNEF, AEPIBAL, PIMEC y Octopus. Ago 2025.</span></span></li>
-  <li><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2598/Demand%20response%20cost%20analysis%20and%20its%20effect%20on%20system%20planning">Demand response cost analysis and its effect on system planning</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 165, 110483. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2025.110483">DOI</a></span></span></li>
-  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/congreso/es/12504/Exploring%20a%202030%20nearly%20100%20renewable%20Spanish%20electricity%20system%20from%20a%20capacity-mix%20adequacy%20perspective">Exploring a 2030 nearly 100% renewable Spanish electricity system from a capacity-mix adequacy perspective</a><span class="meta"><span class="tag">Congreso</span>T. Freire-Barceló, F. Martín, M. Rivier. <em>MED POWER 2024</em>, Atenas. IET Conference Proceedings 2024(29). <a class="doi" href="https://doi.org/10.1049/icp.2024.4744">DOI</a></span></span></li>
-  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10256/The%20impact%20of%20demand-side%20flexibility%20on%20generation%20investment%20planning%20and%20operation%20of%20the%20future%20electric%20system">The impact of demand-side flexibility on generation investment planning and operation of the future electric system</a><span class="meta"><span class="tag">Tesis</span>T. Freire-Barceló. Universidad Pontificia Comillas, Madrid.</span></span></li>
-  <li><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2300/System_planning_with_demand_assets_in_balancing_markets">System planning with demand assets in balancing markets</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 156. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2023.109747">DOI</a></span></span></li>
-  <li><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/306/Solar_and_wind_production_profiles_and_2030_disaggregated_electricity_demand_profiles_to_feed_the_SPLODER_generation_expansion_planning_model">Solar and wind production profiles and 2030 disaggregated electricity demand profiles to feed the SPLODER generation expansion planning model</a><span class="meta"><span class="tag">Informe</span>M. Rivier, F. Martín, T. Freire-Barceló. Proyecto FLEXENER, financiado por Siemens Gamesa Renewable Energy Innovation &amp; Technology S.L. Dic 2022.</span></span></li>
-  <li><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1953/Storage_and_demand_response_contribution_to_firm_capacity:_analysis_of_the_Spanish_electricity_system">Storage and demand response contribution to firm capacity: analysis of the Spanish electricity system</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín-Martínez, Á. Sánchez-Miralles, M. Rivier, T. Gómez San Román, S. Huclin, J.P. Chaves Ávila, A. Ramos. <em>Energy Reports</em> 8, 10546–10560. <a class="doi" href="https://doi.org/10.1016/j.egyr.2022.08.014">DOI</a></span></span></li>
-  <li><span class="when">2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1397/Rethinking_the_electricity_market_design:_remuneration_mechanisms_to_reach_high_RES_shares._Results_from_a_Spanish_case_study">Rethinking the electricity market design: remuneration mechanisms to reach high RES shares. Results from a Spanish case study</a><span class="meta"><span class="tag">Revista</span>T. Gerres, J.P. Chaves Ávila, F. Martín Martínez, M. Rivier Abbad, R. Cossent Arín, Á. Sánchez Miralles, T. Gómez San Román. <em>Energy Policy</em> 129, 1320–1330. <a class="doi" href="https://doi.org/10.1016/j.enpol.2019.03.034">DOI</a></span></span></li>
-  <li><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1196/Centralized_vs_distributed_generation._A_model_to_assess_the_relevance_of_some_thermal_and_electric_factors._Application_to_the_Spanish_case_study.">Centralized vs distributed generation. A model to assess the relevance of some thermal and electric factors. Application to the Spanish case study</a><span class="meta"><span class="tag">Revista</span>F. Martín-Martínez, A. Sánchez-Miralles, M. Rivier, C.F. Calvillo. <em>Energy</em> 134, 850–863. <a class="doi" href="https://doi.org/10.1016/j.energy.2017.06.055">DOI</a></span></span></li>
-  <li><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10137/Modeling_tools_for_planning_and_operation_of_DERS_and_their_impact_in_microgrids_and_centralized_resources">Modeling tools for planning and operation of DERs and their impact in microgrids and centralized sources</a><span class="meta"><span class="tag">Tesis</span>F. Martín Martínez. Universidad Pontificia Comillas, Madrid.</span></span></li>
+  <li id="pu1"><span class="when">2026</span><span class="what"><a href="https://doi.org/10.1016/j.ijepes.2026.112228">Quantifying the full system value of distributed energy storage and demand response for a decarbonized Spanish power system</a><span class="meta"><span class="tag">Revista</span>M. Martínez, F. Martín, A. Ramos, C. Mateo, J.P. Chaves, T. Gómez, D. Ribó-Pérez, P. Frías. <em>International Journal of Electrical Power &amp; Energy Systems</em>, 112228. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2026.112228">DOI</a></span></span></li>
+  <li id="pu12"><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/373/modelo-de-prevision-de-demanda-y-estimacion-de-necesidades-de-inversion-2025-2035">Modelo de previsión de demanda y estimación de necesidades de inversión 2025-2035</a><span class="meta"><span class="tag">Informe</span>C. Mateo, M. Martínez, M. Romeo Monterde, F. Martín, T. Gómez, M. Sánchez Álvarez, M. Romero Santamaria. Financiado por Aelec. Sep 2025.</span></span></li>
+  <li id="pu2"><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/371/Cuantificaci%C3%B3n%20de%20los%20beneficios%20t%C3%A9cnico-econ%C3%B3micos%20del%20despliegue%20del%20almacenamiento%20distribuido%20y%20la%20respuesta%20de%20la%20demanda.">Cuantificación de los beneficios técnico-económicos del despliegue del almacenamiento distribuido y la respuesta de la demanda</a><span class="meta"><span class="tag">Informe</span>M. Martínez, F. Martín, A. Ramos, C. Mateo, T. Gómez, J.P. Chaves. Financiado por Samso EDS S.L., UNEF, AEPIBAL, PIMEC y Octopus. Ago 2025.</span></span></li>
+  <li id="pu3"><span class="when">2025</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2598/Demand%20response%20cost%20analysis%20and%20its%20effect%20on%20system%20planning">Demand response cost analysis and its effect on system planning</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 165, 110483. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2025.110483">DOI</a></span></span></li>
+  <li id="pu4"><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/congreso/es/12504/Exploring%20a%202030%20nearly%20100%20renewable%20Spanish%20electricity%20system%20from%20a%20capacity-mix%20adequacy%20perspective">Exploring a 2030 nearly 100% renewable Spanish electricity system from a capacity-mix adequacy perspective</a><span class="meta"><span class="tag">Congreso</span>T. Freire-Barceló, F. Martín, M. Rivier. <em>MED POWER 2024</em>, Atenas. IET Conference Proceedings 2024(29). <a class="doi" href="https://doi.org/10.1049/icp.2024.4744">DOI</a></span></span></li>
+  <li id="pu5"><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10256/The%20impact%20of%20demand-side%20flexibility%20on%20generation%20investment%20planning%20and%20operation%20of%20the%20future%20electric%20system">The impact of demand-side flexibility on generation investment planning and operation of the future electric system</a><span class="meta"><span class="tag">Tesis</span>T. Freire-Barceló. Universidad Pontificia Comillas, Madrid.</span></span></li>
+  <li id="pu6"><span class="when">2024</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/2300/System_planning_with_demand_assets_in_balancing_markets">System planning with demand assets in balancing markets</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín, A. Sánchez. <em>International Journal of Electrical Power &amp; Energy Systems</em> 156. <a class="doi" href="https://doi.org/10.1016/j.ijepes.2023.109747">DOI</a></span></span></li>
+  <li id="pu7"><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/informetecnico/es/306/Solar_and_wind_production_profiles_and_2030_disaggregated_electricity_demand_profiles_to_feed_the_SPLODER_generation_expansion_planning_model">Solar and wind production profiles and 2030 disaggregated electricity demand profiles to feed the SPLODER generation expansion planning model</a><span class="meta"><span class="tag">Informe</span>M. Rivier, F. Martín, T. Freire-Barceló. Proyecto FLEXENER, financiado por Siemens Gamesa Renewable Energy Innovation &amp; Technology S.L. Dic 2022.</span></span></li>
+  <li id="pu8"><span class="when">2022</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1953/Storage_and_demand_response_contribution_to_firm_capacity:_analysis_of_the_Spanish_electricity_system">Storage and demand response contribution to firm capacity: analysis of the Spanish electricity system</a><span class="meta"><span class="tag">Revista</span>T. Freire-Barceló, F. Martín-Martínez, Á. Sánchez-Miralles, M. Rivier, T. Gómez San Román, S. Huclin, J.P. Chaves Ávila, A. Ramos. <em>Energy Reports</em> 8, 10546–10560. <a class="doi" href="https://doi.org/10.1016/j.egyr.2022.08.014">DOI</a></span></span></li>
+  <li id="pu9"><span class="when">2019</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1397/Rethinking_the_electricity_market_design:_remuneration_mechanisms_to_reach_high_RES_shares._Results_from_a_Spanish_case_study">Rethinking the electricity market design: remuneration mechanisms to reach high RES shares. Results from a Spanish case study</a><span class="meta"><span class="tag">Revista</span>T. Gerres, J.P. Chaves Ávila, F. Martín Martínez, M. Rivier Abbad, R. Cossent Arín, Á. Sánchez Miralles, T. Gómez San Román. <em>Energy Policy</em> 129, 1320–1330. <a class="doi" href="https://doi.org/10.1016/j.enpol.2019.03.034">DOI</a></span></span></li>
+  <li id="pu10"><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/revista/es/1196/Centralized_vs_distributed_generation._A_model_to_assess_the_relevance_of_some_thermal_and_electric_factors._Application_to_the_Spanish_case_study.">Centralized vs distributed generation. A model to assess the relevance of some thermal and electric factors. Application to the Spanish case study</a><span class="meta"><span class="tag">Revista</span>F. Martín-Martínez, A. Sánchez-Miralles, M. Rivier, C.F. Calvillo. <em>Energy</em> 134, 850–863. <a class="doi" href="https://doi.org/10.1016/j.energy.2017.06.055">DOI</a></span></span></li>
+  <li id="pu11"><span class="when">2017</span><span class="what"><a href="https://www.iit.comillas.edu/publicacion/tesis/es/10137/Modeling_tools_for_planning_and_operation_of_DERS_and_their_impact_in_microgrids_and_centralized_resources">Modeling tools for planning and operation of DERs and their impact in microgrids and centralized sources</a><span class="meta"><span class="tag">Tesis</span>F. Martín Martínez. Universidad Pontificia Comillas, Madrid.</span></span></li>
  </ul>
+ </div>
 
  <div class="cta">
   <p>¿Quieres evaluar un escenario con SPLODER System? Escríbeme.</p>
@@ -491,10 +591,17 @@ footer a{color:var(--muted)}
  <div class="container">
   <span><a href="/">Francisco Martín Martínez</a> · Instituto de Investigación Tecnológica (IIT) · Universidad Pontificia Comillas, ICAI</span>
   <span>Calle del Rey Francisco, 4 · 28008 Madrid · <a href="mailto:francisco.martin@iit.comillas.edu">francisco.martin@iit.comillas.edu</a></span>
-  <span>Esta página está disponible solo en español.</span>
  </div>
 </footer>
 
+<script>
+(function(){
+  var opened=[];
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.more:not([open])').forEach(function(d){d.open=true;opened.push(d)})});
+  addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false});opened=[]});
+  document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){if(location.hash)a.href=a.getAttribute('href').split('#')[0]+location.hash})});
+})();
+</script>
 <script>
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('[data-theme-set]');
@@ -502,6 +609,28 @@ footer a{color:var(--muted)}
   var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
   set(saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.themeSet)})});
+})();
+</script>
+<script>
+// Diagrama de proyectos y publicaciones: al pulsar un nodo se muestra su ficha completa.
+(function(){
+  var sec=document.getElementById('proyectos'),hub=sec&&sec.querySelector('.hub'),panel=document.getElementById('hub-detail');
+  if(!hub||!panel||!window.matchMedia)return;
+  var nodes=hub.querySelectorAll('.hub-node'),narrow=matchMedia('(max-width:760px)');
+  function show(btn){
+    nodes.forEach(function(n){n.setAttribute('aria-pressed',String(n===btn))});
+    var src=document.getElementById(btn.getAttribute('data-item'));if(!src)return;
+    var ul=document.createElement('ul'),li=src.cloneNode(true);li.removeAttribute('id');
+    ul.className='list';ul.setAttribute('role','list');ul.appendChild(li);
+    panel.replaceChildren(ul);
+    if(narrow.matches)btn.after(panel);else hub.after(panel);
+  }
+  function hide(){nodes.forEach(function(n){n.setAttribute('aria-pressed','false')});panel.replaceChildren();hub.after(panel)}
+  // Pulsar de nuevo el nodo seleccionado lo deselecciona y cierra su ficha.
+  nodes.forEach(function(n){n.addEventListener('click',function(){if(n.getAttribute('aria-pressed')==='true')hide();else show(n)})});
+  sec.classList.add('hub-ready');
+  show(hub.querySelector('[data-item="pu1"]'));
+  narrow.addEventListener('change',function(){var cur=hub.querySelector('.hub-node[aria-pressed="true"]');if(cur)show(cur)});
 })();
 </script>
 </body>
