@@ -1058,6 +1058,99 @@
         .cite-btn:hover { color: var(--ink); border-color: var(--muted); }
         .cite-btn.is-done { color: var(--solar-ink); border-color: var(--solar); }
 
+        /* Badge de citas (OpenAlex), se añade por JS al cargar */
+        .cite-count,
+        .cite-top { cursor: pointer; }
+
+        .cite-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+            padding: 1px 9px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-2);
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .cite-count i { font-size: 0.6875rem; color: var(--muted); }
+
+        .cite-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 6px;
+            padding: 1px 9px;
+            border: 1px solid var(--solar);
+            border-radius: 999px;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--solar-ink);
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .cite-top i { font-size: 0.6875rem; }
+
+        /* Info compacta: botón “i” que muestra la explicación de los badges */
+        .badge-info-wrap { position: relative; display: inline-block; }
+
+        .badge-info {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.875rem;
+            line-height: 1;
+            cursor: pointer;
+            vertical-align: -0.2em;
+        }
+
+        .badge-info:hover,
+        .badge-info:focus-visible,
+        .badge-info-wrap.is-open .badge-info { color: var(--ink); }
+
+        .badge-help {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 101;
+            width: min(380px, calc(100vw - 32px));
+            max-height: calc(100vh - 32px);
+            overflow: auto;
+            padding: 14px 16px;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            background: var(--paper);
+            color: var(--ink-2);
+            font-size: 0.875rem;
+            line-height: 1.55;
+            font-style: normal;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+        }
+
+        .badge-info-wrap.is-open .badge-help { display: block; }
+
+        /* velo suave tras el cartel; al pulsarlo se cierra */
+        .badge-info-wrap.is-open::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, .35);
+        }
+
         /* ---------- Buttons ---------- */
         .btn {
             display: inline-flex;
@@ -1742,7 +1835,8 @@
             <!-- Publications Section -->
             <section id="publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
                 <h2 data-i18n="journalHeading">Latest Journal Articles</h2>
-                <p class="section-note" data-i18n="journalNote">Article titles are kept in their original publication language.</p>
+                <p class="section-note"><span data-i18n="journalNote">Article titles are kept in their original publication language.</span> <span class="badge-info-wrap"><button type="button" class="badge-info" aria-describedby="badges-help" aria-expanded="false" data-i18n-label="badgesInfo" aria-label="What the badges mean"><i class="fas fa-info-circle" aria-hidden="true"></i></button><span id="badges-help" class="badge-help" role="dialog" aria-modal="false" data-i18n="badgesNote">Citation badges (OpenAlex data, calculated when the page loads): "N citations" is the citation count; "Most cited" marks the article with the most citations in this list; "Top 10%" or "Top 1% of its year" means it is among the top 10% or 1% most cited of papers published that year; "Trending" means at least 5 citations in the last two years and at least 40% of the total.</span></span></p>
+
                 <div class="article-list" id="journal-articles-list">
                     <div class="article-item">
                         <div class="year">2027</div>
@@ -2364,7 +2458,7 @@
                 card.dataset.clickable = '1';
 
                 card.addEventListener('click', (event) => {
-                    if (event.target.closest('a, button')) return;
+                    if (event.target.closest('a, button, .cite-count, .cite-top, .badge-help')) return;
                     // Selecting text (e.g. to copy a citation) must not open the link
                     if (String(window.getSelection()).trim()) return;
                     link.click();
@@ -2584,6 +2678,13 @@
                 citeFailed: 'Copy failed',
                 citeAria: 'Copy the {f} citation',
                 citeDone: '{f} citation copied to the clipboard',
+                citedBy: '{n} citations',
+                citedBy1: '1 citation',
+                citedByTitle: 'Citations according to OpenAlex',
+                badgeMost: 'Most cited',
+                badgeTop1: 'Top 1% of its year',
+                badgeTop10: 'Top 10% of its year',
+                badgeTrend: 'Trending',
                 tabTeaching: 'Teaching',
                 tabCv: 'CV',
                 tabsLabel: 'Sections',
@@ -2604,6 +2705,8 @@
                 certHeading: 'Certifications & Accreditations',
                 journalHeading: 'Latest Journal Articles',
                 journalNote: 'Article titles are kept in their original publication language.',
+                badgesInfo: 'What the badges mean',
+                badgesNote: 'Citation badges (OpenAlex data, calculated when the page loads): "N citations" is the citation count; "Most cited" marks the article with the most citations in this list; "Top 10%" or "Top 1% of its year" means it is among the top 10% or 1% most cited of papers published that year; "Trending" means at least 5 citations in the last two years and at least 40% of the total.',
                 conferenceHeading: 'Conference Papers & Book Chapters',
                 conferenceNote: 'Titles are kept in their original publication language.',
                 projectsHeading: 'Latest Research Projects',
@@ -2728,6 +2831,13 @@
                 citeFailed: 'No se pudo copiar',
                 citeAria: 'Copiar la cita en formato {f}',
                 citeDone: 'Cita {f} copiada al portapapeles',
+                citedBy: '{n} citas',
+                citedBy1: '1 cita',
+                citedByTitle: 'Citas según OpenAlex',
+                badgeMost: 'Más citado',
+                badgeTop1: 'Top 1% de su año',
+                badgeTop10: 'Top 10% de su año',
+                badgeTrend: 'En tendencia',
                 tabTeaching: 'Docencia',
                 tabCv: 'CV',
                 tabsLabel: 'Secciones',
@@ -2748,6 +2858,8 @@
                 certHeading: 'Certificaciones y acreditaciones',
                 journalHeading: 'Últimos artículos en revista',
                 journalNote: 'Los títulos de artículos se mantienen en su idioma original de publicación.',
+                badgesInfo: 'Qué significan los badges',
+                badgesNote: 'Badges de citas (datos de OpenAlex, calculados al cargar la página): «N citas» es el número de citas; «Más citado» corresponde al artículo con más citas de esta lista; «Top 10%» o «Top 1% de su año» indican que está entre el 10% o el 1% más citado de los publicados ese año; «En tendencia» indica al menos 5 citas en los dos últimos años y al menos el 40% del total.',
                 conferenceHeading: 'Ponencias y capítulos de libro',
                 conferenceNote: 'Los títulos se mantienen en su idioma original de publicación.',
                 projectsHeading: 'Últimos proyectos de investigación',
@@ -2898,6 +3010,28 @@
         expandableLists.forEach(setupExpandableList);
 
         applyLanguage(currentLang);
+
+        // Explicación de los badges: cartel centrado en pantalla (no mueve el scroll).
+        // Se abre con la "i" o con cualquier badge; se cierra al pulsar fuera, en el cartel o con Esc.
+        const badgeInfoWrap = document.querySelector('.badge-info-wrap');
+        const setBadgeInfo = (open) => {
+            if (!badgeInfoWrap) return;
+            badgeInfoWrap.classList.toggle('is-open', open);
+            badgeInfoWrap.querySelector('.badge-info').setAttribute('aria-expanded', String(open));
+        };
+        document.addEventListener('click', (e) => {
+            if (!badgeInfoWrap) return;
+            if (e.target.closest('.badge-info')) setBadgeInfo(!badgeInfoWrap.classList.contains('is-open'));
+            else setBadgeInfo(!!e.target.closest('.cite-count, .cite-top'));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') return setBadgeInfo(false);
+            const badge = e.target.closest && e.target.closest('.cite-count, .cite-top');
+            if (badge && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                setBadgeInfo(true);
+            }
+        });
 
         // --- Publicaciones: botones para copiar la cita (APA y BibTeX) en cada artículo ---
         // La cita se construye con los datos de la propia lista: no hay que mantenerla aparte.
@@ -3051,6 +3185,80 @@
 
             [['journal-articles-list', 'journal'], ['conference-list', 'conference']].forEach(([id, type]) => {
                 document.querySelectorAll(`#${id} .article-item`).forEach(item => addCiteButtons(parseItem(item, type)));
+            });
+        })();
+
+        // --- Publicaciones: citas de cada artículo (OpenAlex), calculadas al cargar la página ---
+        // Por DOI: número de citas y percentil de citas de su año. Se guarda 7 días en localStorage.
+        // Badges: "Más citado" (el de más citas de la lista), "Top 10%" / "Top 1%" de su año y
+        // "En tendencia" (≥5 citas en los dos últimos años y ≥40% del total).
+        // Con 0 citas no se muestra nada; si OpenAlex falla o no conoce el DOI, tampoco.
+        (() => {
+            if (!window.fetch || !window.localStorage) return;
+            const dict = I18N[currentLang];
+            const TTL = 7 * 24 * 3600 * 1000;
+            const KEY = 'cites-openalex-v3:';
+            const label = (n) => n === 1 ? dict.citedBy1 : dict.citedBy.replace('{n}', n.toLocaleString(dict.pageLang));
+
+            const readCache = (doi) => {
+                try {
+                    const v = JSON.parse(localStorage.getItem(KEY + doi));
+                    return v && Date.now() - v.t < TTL ? v : null;
+                } catch (e) { return null; }
+            };
+            const writeCache = (doi, v) => {
+                try { localStorage.setItem(KEY + doi, JSON.stringify({ ...v, t: Date.now() })); } catch (e) {}
+            };
+            const fetchWork = async (doi) => {
+                const res = await fetch(`https://api.openalex.org/works/doi:${doi}?select=cited_by_count,cited_by_percentile_year,counts_by_year`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const d = await res.json();
+                if (typeof d.cited_by_count !== 'number') throw new Error('sin datos');
+                // citas de los dos últimos años naturales (tendencia reciente)
+                const thisYear = new Date().getFullYear();
+                const recent = (d.counts_by_year || [])
+                    .filter((y) => y.year >= thisYear - 1)
+                    .reduce((sum, y) => sum + y.cited_by_count, 0);
+                return { c: d.cited_by_count, p: d.cited_by_percentile_year ? d.cited_by_percentile_year.max : null, r: recent };
+            };
+            const getWork = async (doi) => {
+                const cached = readCache(doi);
+                if (cached) return cached;
+                const v = await fetchWork(doi);
+                writeCache(doi, v);
+                return v;
+            };
+            const addBadge = (holder, cls, icon, text) => {
+                const badge = document.createElement('span');
+                badge.className = cls;
+                badge.title = dict.citedByTitle;
+                badge.setAttribute('role', 'button');
+                badge.tabIndex = 0;
+                badge.innerHTML = `<i class="fas ${icon}" aria-hidden="true"></i> `;
+                badge.appendChild(document.createTextNode(text));
+                holder.appendChild(badge);
+            };
+
+            const links = [...document.querySelectorAll('.article-item .doi-link a, .selected-paper .doi-link a')]
+                .map((a) => ({
+                    doi: (a.getAttribute('href') || '').replace(/^https?:\/\/doi\.org\//, ''),
+                    holder: a.parentElement
+                }))
+                .filter((x) => x.doi && x.holder);
+            const dois = [...new Set(links.map((x) => x.doi))];
+
+            const results = {};
+            Promise.all(dois.map((doi) => getWork(doi).then((v) => { results[doi] = v; }, () => {}))).then(() => {
+                const max = Math.max(0, ...Object.values(results).map((v) => v.c));
+                links.forEach(({ doi, holder }) => {
+                    const v = results[doi];
+                    if (!v || v.c <= 0) return;
+                    addBadge(holder, 'cite-count', 'fa-quote-right', label(v.c));
+                    if (v.c === max) addBadge(holder, 'cite-top', 'fa-trophy', dict.badgeMost);
+                    if (v.p >= 99) addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop1);
+                    else if (v.p >= 90) addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop10);
+                    if (v.r >= 5 && v.r / v.c >= 0.4) addBadge(holder, 'cite-top', 'fa-fire', dict.badgeTrend);
+                });
             });
         })();
     </script>
