@@ -1099,9 +1099,7 @@
 
         .cite-top i { font-size: 0.6875rem; }
 
-        /* Info compacta: botón “i” que muestra la explicación de los badges */
-        .badge-info-wrap { position: relative; display: inline-block; }
-
+        /* Info compacta: botón “i” que abre el cartel con la explicación de los badges */
         .badge-info {
             width: 22px;
             height: 22px;
@@ -1117,17 +1115,25 @@
 
         .badge-info:hover,
         .badge-info:focus-visible,
-        .badge-info-wrap.is-open .badge-info { color: var(--ink); }
+        .badge-info[aria-expanded="true"] { color: var(--ink); }
 
-        .badge-help {
-            display: none;
+        /* Cartel centrado y fijo (no mueve el scroll); pulsar en cualquier parte lo cierra */
+        .badge-dialog {
             position: fixed;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 101;
-            width: min(380px, calc(100vw - 32px));
-            max-height: calc(100vh - 32px);
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, .35);
+        }
+
+        .badge-dialog[hidden] { display: none; }
+
+        .badge-dialog-box {
+            width: min(380px, 100%);
+            max-height: 100%;
             overflow: auto;
             padding: 14px 16px;
             border: 1px solid var(--rule);
@@ -1136,20 +1142,56 @@
             color: var(--ink-2);
             font-size: 0.875rem;
             line-height: 1.55;
-            font-style: normal;
             box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
         }
 
-        .badge-info-wrap.is-open .badge-help { display: block; }
-
-        /* velo suave tras el cartel; al pulsarlo se cierra */
-        .badge-info-wrap.is-open::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(0, 0, 0, .35);
+        /* Filtro por etiqueta sobre la lista de artículos */
+        .badge-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 14px;
+            font-family: var(--font-display);
+            font-size: 0.8125rem;
+            color: var(--muted);
         }
+
+        .badge-chip {
+            position: relative;
+            height: 28px;
+            padding: 0 12px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink-2);
+            font: 500 0.8125rem var(--font-display);
+            cursor: pointer;
+            transition: color .15s ease-out, border-color .15s ease-out, background-color .15s ease-out;
+        }
+
+        /* 44px tap height without growing the visible chip */
+        .badge-chip::before {
+            content: '';
+            position: absolute;
+            inset: 50% 0 auto;
+            height: 44px;
+            transform: translateY(-50%);
+        }
+
+        .badge-chip:hover { color: var(--ink); border-color: var(--muted); }
+
+        .badge-chip[aria-pressed="true"] {
+            color: var(--paper);
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .badge-filter-count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+        /* Con un filtro activo solo se ven los que coinciden (incluso los que la lista plegada oculta) */
+        .article-list.is-filtering .article-item { display: none; }
+        .article-list.is-filtering .article-item.is-match { display: grid; }
 
         /* ---------- Buttons ---------- */
         .btn {
@@ -1467,6 +1509,10 @@
         }
     </style>
   <!-- Google tag (gtag.js) + Consent Mode v2 -->
+    <div class="badge-dialog" id="badges-help" role="dialog" aria-modal="true" hidden>
+        <div class="badge-dialog-box" data-i18n="badgesNote">Citation badges (OpenAlex data, calculated when the page loads): "N citations" is the citation count; "Most cited" marks the article with the most citations in this list; "Top 10%" or "Top 1% of its year" means it is among the top 10% or 1% most cited of papers published that year; "Trending" means at least 5 citations in the last two years and at least 40% of the total.</div>
+    </div>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M022B3BJJS"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -1660,7 +1706,7 @@
             <!-- Research Section -->
             <section id="research" class="active" role="tabpanel" aria-labelledby="tab-research">
                 <h2 data-i18n="selectedHeading">Selected papers</h2>
-                <p class="section-lead" data-i18n="selectedLead">Demand flexibility, end to end: how to assess it, how aggregators deploy it, and what it is worth in system planning.</p>
+                <p class="section-lead"><span data-i18n="selectedLead">Demand flexibility, end to end: how to assess it, how aggregators deploy it, and what it is worth in system planning.</span> <button type="button" class="badge-info" aria-haspopup="dialog" aria-controls="badges-help" aria-expanded="false" data-i18n-label="badgesInfo" aria-label="What the badges mean"><i class="fas fa-info-circle" aria-hidden="true"></i></button></p>
                 <ol class="selected-papers">
                     <li class="selected-paper">
                         <div class="paper-meta"><span class="paper-year">2024</span> Applied Energy</div>
@@ -1835,7 +1881,7 @@
             <!-- Publications Section -->
             <section id="publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
                 <h2 data-i18n="journalHeading">Latest Journal Articles</h2>
-                <p class="section-note"><span data-i18n="journalNote">Article titles are kept in their original publication language.</span> <span class="badge-info-wrap"><button type="button" class="badge-info" aria-describedby="badges-help" aria-expanded="false" data-i18n-label="badgesInfo" aria-label="What the badges mean"><i class="fas fa-info-circle" aria-hidden="true"></i></button><span id="badges-help" class="badge-help" role="dialog" aria-modal="false" data-i18n="badgesNote">Citation badges (OpenAlex data, calculated when the page loads): "N citations" is the citation count; "Most cited" marks the article with the most citations in this list; "Top 10%" or "Top 1% of its year" means it is among the top 10% or 1% most cited of papers published that year; "Trending" means at least 5 citations in the last two years and at least 40% of the total.</span></span></p>
+                <p class="section-note"><span data-i18n="journalNote">Article titles are kept in their original publication language.</span> <button type="button" class="badge-info" aria-haspopup="dialog" aria-controls="badges-help" aria-expanded="false" data-i18n-label="badgesInfo" aria-label="What the badges mean"><i class="fas fa-info-circle" aria-hidden="true"></i></button></p>
 
                 <div class="article-list" id="journal-articles-list">
                     <div class="article-item">
@@ -2706,6 +2752,9 @@
                 journalHeading: 'Latest Journal Articles',
                 journalNote: 'Article titles are kept in their original publication language.',
                 badgesInfo: 'What the badges mean',
+                filterLabel: 'Filter by',
+                filterAll: 'All',
+                filterCount: 'Showing {n} of {m}',
                 badgesNote: 'Citation badges (OpenAlex data, calculated when the page loads): "N citations" is the citation count; "Most cited" marks the article with the most citations in this list; "Top 10%" or "Top 1% of its year" means it is among the top 10% or 1% most cited of papers published that year; "Trending" means at least 5 citations in the last two years and at least 40% of the total.',
                 conferenceHeading: 'Conference Papers & Book Chapters',
                 conferenceNote: 'Titles are kept in their original publication language.',
@@ -2859,6 +2908,9 @@
                 journalHeading: 'Últimos artículos en revista',
                 journalNote: 'Los títulos de artículos se mantienen en su idioma original de publicación.',
                 badgesInfo: 'Qué significan los badges',
+                filterLabel: 'Filtrar por',
+                filterAll: 'Todos',
+                filterCount: 'Mostrando {n} de {m}',
                 badgesNote: 'Badges de citas (datos de OpenAlex, calculados al cargar la página): «N citas» es el número de citas; «Más citado» corresponde al artículo con más citas de esta lista; «Top 10%» o «Top 1% de su año» indican que está entre el 10% o el 1% más citado de los publicados ese año; «En tendencia» indica al menos 5 citas en los dos últimos años y al menos el 40% del total.',
                 conferenceHeading: 'Ponencias y capítulos de libro',
                 conferenceNote: 'Los títulos se mantienen en su idioma original de publicación.',
@@ -3011,17 +3063,17 @@
 
         applyLanguage(currentLang);
 
-        // Explicación de los badges: cartel centrado en pantalla (no mueve el scroll).
-        // Se abre con la "i" o con cualquier badge; se cierra al pulsar fuera, en el cartel o con Esc.
-        const badgeInfoWrap = document.querySelector('.badge-info-wrap');
+        // Explicación de los badges: cartel centrado y fijo (no mueve el scroll), válido en cualquier pestaña.
+        // Se abre con la "i" o con cualquier badge; se cierra al pulsar en cualquier parte o con Esc.
+        const badgeDialog = document.getElementById('badges-help');
         const setBadgeInfo = (open) => {
-            if (!badgeInfoWrap) return;
-            badgeInfoWrap.classList.toggle('is-open', open);
-            badgeInfoWrap.querySelector('.badge-info').setAttribute('aria-expanded', String(open));
+            if (!badgeDialog) return;
+            badgeDialog.hidden = !open;
+            document.querySelectorAll('.badge-info').forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
         };
         document.addEventListener('click', (e) => {
-            if (!badgeInfoWrap) return;
-            if (e.target.closest('.badge-info')) setBadgeInfo(!badgeInfoWrap.classList.contains('is-open'));
+            if (!badgeDialog) return;
+            if (e.target.closest('.badge-info')) setBadgeInfo(badgeDialog.hidden);
             else setBadgeInfo(!!e.target.closest('.cite-count, .cite-top'));
         });
         document.addEventListener('keydown', (e) => {
@@ -3189,16 +3241,18 @@
         })();
 
         // --- Publicaciones: citas de cada artículo (OpenAlex), calculadas al cargar la página ---
-        // Por DOI: número de citas y percentil de citas de su año. Se guarda 7 días en localStorage.
+        // Una sola consulta por lote con todos los DOI de la página (los ya conocidos salen de localStorage, 7 días).
         // Badges: "Más citado" (el de más citas de la lista), "Top 10%" / "Top 1%" de su año y
-        // "En tendencia" (≥5 citas en los dos últimos años y ≥40% del total).
-        // Con 0 citas no se muestra nada; si OpenAlex falla o no conoce el DOI, tampoco.
+        // "En tendencia" (≥5 citas en los dos últimos años y ≥40% del total). Con 0 citas no se muestra nada;
+        // si OpenAlex falla o no conoce el DOI, tampoco. Cada artículo guarda sus etiquetas en data-tags
+        // y la lista de artículos en revista se puede filtrar por ellas.
         (() => {
             if (!window.fetch || !window.localStorage) return;
             const dict = I18N[currentLang];
             const TTL = 7 * 24 * 3600 * 1000;
-            const KEY = 'cites-openalex-v3:';
+            const KEY = 'cites-openalex-v4:';
             const label = (n) => n === 1 ? dict.citedBy1 : dict.citedBy.replace('{n}', n.toLocaleString(dict.pageLang));
+            const bareDoi = (url) => (url || '').replace(/^https?:\/\/doi\.org\//i, '');
 
             const readCache = (doi) => {
                 try {
@@ -3209,25 +3263,28 @@
             const writeCache = (doi, v) => {
                 try { localStorage.setItem(KEY + doi, JSON.stringify({ ...v, t: Date.now() })); } catch (e) {}
             };
-            const fetchWork = async (doi) => {
-                const res = await fetch(`https://api.openalex.org/works/doi:${doi}?select=cited_by_count,cited_by_percentile_year,counts_by_year`);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const d = await res.json();
-                if (typeof d.cited_by_count !== 'number') throw new Error('sin datos');
+            const toRecord = (w) => {
                 // citas de los dos últimos años naturales (tendencia reciente)
                 const thisYear = new Date().getFullYear();
-                const recent = (d.counts_by_year || [])
+                const recent = (w.counts_by_year || [])
                     .filter((y) => y.year >= thisYear - 1)
                     .reduce((sum, y) => sum + y.cited_by_count, 0);
-                return { c: d.cited_by_count, p: d.cited_by_percentile_year ? d.cited_by_percentile_year.max : null, r: recent };
+                return { c: w.cited_by_count, p: w.cited_by_percentile_year ? w.cited_by_percentile_year.max : null, r: recent };
             };
-            const getWork = async (doi) => {
-                const cached = readCache(doi);
-                if (cached) return cached;
-                const v = await fetchWork(doi);
-                writeCache(doi, v);
-                return v;
+            const fetchBatch = async (dois) => {
+                const url = 'https://api.openalex.org/works?per-page=100'
+                    + '&select=doi,cited_by_count,cited_by_percentile_year,counts_by_year'
+                    + '&filter=doi:' + dois.join('|');
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const found = {};
+                (data.results || []).forEach((w) => {
+                    if (typeof w.cited_by_count === 'number') found[bareDoi(w.doi).toLowerCase()] = toRecord(w);
+                });
+                return found;
             };
+
             const addBadge = (holder, cls, icon, text) => {
                 const badge = document.createElement('span');
                 badge.className = cls;
@@ -3239,26 +3296,99 @@
                 holder.appendChild(badge);
             };
 
+            // --- Filtro por etiqueta sobre la lista de artículos en revista ---
+            const TAGS = [['most', 'badgeMost'], ['top1', 'badgeTop1'], ['top10', 'badgeTop10'], ['trend', 'badgeTrend']];
+            const buildFilter = () => {
+                const list = document.getElementById('journal-articles-list');
+                if (!list) return;
+                const items = [...list.querySelectorAll('.article-item')];
+                const tagsOf = (item) => (item.dataset.tags || '').split(' ');
+                const available = TAGS.filter(([tag]) => items.some((item) => tagsOf(item).includes(tag)));
+                if (!available.length) return;
+
+                const toggleWrap = document.getElementById('journal-toggle-btn');
+                const wrap = toggleWrap && toggleWrap.closest('.list-toggle-wrap');
+                const bar = document.createElement('div');
+                bar.className = 'badge-filter';
+                bar.setAttribute('role', 'group');
+                bar.setAttribute('aria-label', dict.filterLabel);
+                const lead = document.createElement('span');
+                lead.textContent = dict.filterLabel;
+                bar.appendChild(lead);
+                const status = document.createElement('span');
+                status.className = 'badge-filter-count';
+                status.setAttribute('role', 'status');
+
+                const chips = [['all', dict.filterAll]].concat(available.map(([tag, key]) => [tag, dict[key]]))
+                    .map(([tag, text]) => {
+                        const chip = document.createElement('button');
+                        chip.type = 'button';
+                        chip.className = 'badge-chip';
+                        chip.dataset.tag = tag;
+                        chip.textContent = text;
+                        chip.setAttribute('aria-pressed', String(tag === 'all'));
+                        bar.appendChild(chip);
+                        return chip;
+                    });
+                bar.appendChild(status);
+
+                const apply = (tag) => {
+                    const all = tag === 'all';
+                    list.classList.toggle('is-filtering', !all);
+                    let shown = 0;
+                    items.forEach((item) => {
+                        const match = !all && tagsOf(item).includes(tag);
+                        item.classList.toggle('is-match', match);
+                        if (match) shown++;
+                    });
+                    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.tag === tag)));
+                    if (wrap) wrap.hidden = !all;
+                    status.textContent = all ? '' : dict.filterCount.replace('{n}', shown).replace('{m}', items.length);
+                    gaEvent('filter_publications', { tag });
+                };
+                bar.addEventListener('click', (e) => {
+                    const chip = e.target.closest('.badge-chip');
+                    if (!chip) return;
+                    // pulsar la etiqueta activa vuelve a mostrar todos
+                    apply(chip.getAttribute('aria-pressed') === 'true' ? 'all' : chip.dataset.tag);
+                });
+                list.before(bar);
+            };
+
             const links = [...document.querySelectorAll('.article-item .doi-link a, .selected-paper .doi-link a')]
-                .map((a) => ({
-                    doi: (a.getAttribute('href') || '').replace(/^https?:\/\/doi\.org\//, ''),
-                    holder: a.parentElement
-                }))
+                .map((a) => ({ doi: bareDoi(a.getAttribute('href')), holder: a.parentElement }))
                 .filter((x) => x.doi && x.holder);
             const dois = [...new Set(links.map((x) => x.doi))];
 
             const results = {};
-            Promise.all(dois.map((doi) => getWork(doi).then((v) => { results[doi] = v; }, () => {}))).then(() => {
+            const missing = [];
+            dois.forEach((doi) => {
+                const cached = readCache(doi);
+                if (cached) results[doi] = cached; else missing.push(doi);
+            });
+
+            const batches = [];
+            for (let i = 0; i < missing.length; i += 50) batches.push(missing.slice(i, i + 50));
+            Promise.all(batches.map((chunk) => fetchBatch(chunk).then((found) => {
+                chunk.forEach((doi) => {
+                    const v = found[doi.toLowerCase()];
+                    if (v) { results[doi] = v; writeCache(doi, v); }
+                });
+            }, () => {}))).then(() => {
                 const max = Math.max(0, ...Object.values(results).map((v) => v.c));
                 links.forEach(({ doi, holder }) => {
                     const v = results[doi];
                     if (!v || v.c <= 0) return;
+                    const tags = [];
                     addBadge(holder, 'cite-count', 'fa-quote-right', label(v.c));
-                    if (v.c === max) addBadge(holder, 'cite-top', 'fa-trophy', dict.badgeMost);
-                    if (v.p >= 99) addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop1);
-                    else if (v.p >= 90) addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop10);
-                    if (v.r >= 5 && v.r / v.c >= 0.4) addBadge(holder, 'cite-top', 'fa-fire', dict.badgeTrend);
+                    if (v.c === max) { tags.push('most'); addBadge(holder, 'cite-top', 'fa-trophy', dict.badgeMost); }
+                    if (v.p >= 99) { tags.push('top1', 'top10'); addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop1); }
+                    else if (v.p >= 90) { tags.push('top10'); addBadge(holder, 'cite-top', 'fa-award', dict.badgeTop10); }
+                    if (v.r >= 5 && v.r / v.c >= 0.4) { tags.push('trend'); addBadge(holder, 'cite-top', 'fa-fire', dict.badgeTrend); }
+                    const item = holder.closest('.article-item, .selected-paper');
+                    if (item) item.dataset.tags = tags.join(' ');
                 });
+                buildFilter();
             });
         })();
     </script>
